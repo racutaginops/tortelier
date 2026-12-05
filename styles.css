@@ -37,7 +37,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--sans); font-size: 16px; line-height: 1.65;
+  font-family: var(--sans); font-size: 17px; line-height: 1.68;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
 
@@ -72,7 +72,7 @@ p { margin: 0 0 1em; }
   font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
   color: var(--accent); font-weight: 500; margin: 0 0 clamp(14px, 2.2vw, 22px);
 }
-.lede { color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.1rem); max-width: 48ch; }
+.lede { color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.18rem); max-width: 50ch; }
 .dim { color: var(--muted); font-size: .92rem; }
 
 /* ---------- шапка ---------- */
@@ -133,7 +133,7 @@ p { margin: 0 0 1em; }
 
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; }
 .chips li {
-  font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  font-size: .74rem; letter-spacing: .11em; text-transform: uppercase;
   color: #8a4a22; border: 1px solid rgba(185, 112, 60, .28); border-radius: 999px; padding: 7px 14px;
   background: rgba(185, 112, 60, .1);
 }
@@ -191,8 +191,8 @@ p { margin: 0 0 1em; }
   border-radius: 14px; padding: clamp(18px, 2.2vw, 26px);
 }
 .promise-num { font-family: var(--serif); font-size: 1.1rem; color: var(--accent-soft); display: block; margin-bottom: 10px; }
-.promises h3 { font-size: 1.35rem; margin-bottom: 6px; }
-.promises p { margin: 0; font-size: .9rem; color: var(--muted); }
+.promises h3 { font-size: 1.5rem; margin-bottom: 8px; }
+.promises p { margin: 0; font-size: 1rem; color: var(--muted); }
 
 /* ---------- витрина ---------- */
 
@@ -280,7 +280,7 @@ p { margin: 0 0 1em; }
   box-shadow: 0 30px 60px -42px rgba(42, 31, 24, .7);
 }
 .signature-text h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); margin-bottom: 12px; }
-.signature-lede { color: var(--muted); font-size: clamp(.98rem, 1.25vw, 1.06rem); max-width: 52ch; margin-bottom: 0; }
+.signature-lede { color: var(--muted); font-size: clamp(1.02rem, 1.35vw, 1.12rem); max-width: 52ch; margin-bottom: 0; }
 .signature .hero-links { margin-top: 22px; }
 
 /* ---------- о студии ---------- */
@@ -311,7 +311,7 @@ p { margin: 0 0 1em; }
 }
 
 .check { list-style: none; margin: 24px 0 0; padding: 0; }
-.check li { position: relative; padding-left: 26px; margin-bottom: 12px; color: var(--muted); }
+.check li { position: relative; padding-left: 26px; margin-bottom: 14px; color: var(--muted); font-size: 1.02rem; }
 .check li::before { content: "—"; position: absolute; left: 0; color: var(--accent-soft); }
 
 .facts {
@@ -330,7 +330,7 @@ p { margin: 0 0 1em; }
   padding: clamp(22px, 3vw, 32px);
 }
 .card h3 { font-size: 1.5rem; margin-bottom: 10px; }
-.card p { color: var(--muted); font-size: .95rem; }
+.card p { color: var(--muted); font-size: 1rem; }
 .card p:last-child { margin-bottom: 0; }
 
 .steps { list-style: none; margin: clamp(30px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
@@ -355,7 +355,7 @@ p { margin: 0 0 1em; }
 .foot { border-top: 1px solid var(--line); background: var(--bg-2); padding: clamp(34px, 4.4vw, 56px) 0 18px; }
 .foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, .8fr); gap: clamp(24px, 4vw, 56px); }
 .foot-mark { font-family: var(--serif); font-size: 1.5rem; display: block; margin-bottom: 8px; }
-.foot-note { margin: 0; color: var(--muted); font-size: .9rem; max-width: 34ch; }
+.foot-note { margin: 0; color: var(--muted); font-size: .95rem; max-width: 36ch; }
 .foot-col { display: flex; flex-direction: column; gap: 8px; font-size: .92rem; }
 .foot-label { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
 .foot-bottom {
@@ -528,6 +528,7 @@ html.reveal-ready .reveal-item.is-in { opacity: 1; transform: none; }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .cta-band { flex-direction: column; align-items: flex-start; }
 }
+
 
 
 
