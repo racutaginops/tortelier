@@ -119,8 +119,12 @@ p { margin: 0 0 1em; }
 
 .hero-links { display: flex; gap: 26px; flex-wrap: wrap; margin-top: clamp(22px, 3vw, 30px); }
 
-.hero-photo { margin: 0; justify-self: end; width: min(300px, 100%); }
+.hero-photo { margin: 0; justify-self: end; width: min(320px, 100%); }
 .hero-photo img { width: 100%; height: auto; border-radius: 6px; }
+.hero-video {
+  width: 100%; height: auto; display: block; border-radius: 6px;
+  background: var(--bg-2); aspect-ratio: 9 / 16; object-fit: cover;
+}
 .hero-photo figcaption {
   margin-top: 10px; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
   color: var(--muted);
