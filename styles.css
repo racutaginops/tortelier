@@ -368,6 +368,48 @@ p { margin: 0 0 1em; }
 .order-copy:hover { border-color: var(--accent-soft); color: var(--ink); }
 .order-note { font-size: .76rem; color: var(--muted); margin: 0; }
 
+/* ---------- прогресс прокрутки ---------- */
+
+.progress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 0;
+  background: var(--accent); z-index: 60;
+}
+
+/* ---------- появление при прокрутке ---------- */
+
+html.reveal-ready .reveal-item {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+html.reveal-ready .reveal-item.is-in { opacity: 1; transform: none; }
+
+/* ---------- плавающая кнопка заказа ---------- */
+
+.float-cta {
+  position: fixed; right: clamp(14px, 3vw, 28px); bottom: clamp(14px, 3vw, 28px); z-index: 55;
+  display: inline-flex; align-items: center; gap: 9px;
+  background: var(--ink); color: var(--bg); border: 0; cursor: pointer;
+  font: inherit; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+  padding: 14px 20px; border-radius: 999px;
+  box-shadow: 0 18px 34px -18px rgba(43, 33, 27, .8);
+  opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity .28s ease, transform .28s ease, background .2s ease;
+}
+.float-cta.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.float-cta:hover { background: var(--accent); }
+.float-cta-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-soft); }
+
+/* фильтры прилипают под вкладками */
+.filters {
+  position: sticky; top: calc(var(--bar-h) + 49px); z-index: 30;
+  background: var(--bg); margin: 0; padding: 14px 0 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready .reveal-item { opacity: 1; transform: none; transition: none; }
+  .float-cta { transition: none; }
+}
+
 /* ---------- адаптив ---------- */
 
 @media (max-width: 980px) {

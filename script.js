@@ -161,4 +161,54 @@
       });
     }
   }
+  // ---------- прокрутка: прогресс, появление блоков, плавающая кнопка ----------
+  var docEl = document.documentElement;
+  var prefersLess = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var progress = document.getElementById("progress");
+  var floatCta = document.getElementById("float-cta");
+
+  function onScroll() {
+    var max = docEl.scrollHeight - window.innerHeight;
+    var y = window.scrollY || docEl.scrollTop;
+    if (progress) progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+    if (floatCta) floatCta.classList.toggle("is-shown", y > 500);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (floatCta) {
+    floatCta.addEventListener("click", function () {
+      openOrder("Торт на заказ", "");
+    });
+  }
+
+  if (!prefersLess && "IntersectionObserver" in window) {
+    var blocks = document.querySelectorAll(
+      ".hero-copy, .hero-art, .promises article, .menu-head, .cta-band, " +
+      ".about-photo, .about-text, .two .card, .steps li, .contacts, .contacts-gallery, .foot-grid"
+    );
+    blocks.forEach(function (el) { el.classList.add("reveal-item"); });
+    docEl.classList.add("reveal-ready");
+
+    var anyShown = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var siblings = el.parentElement ? Array.prototype.slice.call(el.parentElement.children) : [];
+        el.style.transitionDelay = Math.min(Math.max(0, siblings.indexOf(el)) * 60, 240) + "ms";
+        el.classList.add("is-in");
+        anyShown = true;
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
+
+    blocks.forEach(function (el) { io.observe(el); });
+
+    // если наблюдатель почему-то не сработал — показываем всё без анимации
+    setTimeout(function () {
+      if (!anyShown) docEl.classList.remove("reveal-ready");
+    }, 4000);
+  }
+
 })();
