@@ -75,22 +75,68 @@
           Небольшая кондитерская на юге Москвы. Бенто-торты, детские торты с печатью,
           ягодная классика и десерты — всё делаем сами, из сливок, масла и ягод.
         </p>
+        <ul class="chips">
+          <li>Ручная работа</li>
+          <li>Есть без глютена</li>
+          <li>Предзаказ за 1–2 дня</li>
+        </ul>
         <div class="hero-links">
           <a class="link-btn" href="#contacts" data-tab="panel-contacts">Заказать</a>
           <a class="link-btn muted" href="https://wa.me/79265560883">WhatsApp</a>
         </div>
       </div>
-      <figure class="hero-photo">
-        <video class="hero-video" src="img/hero.mp4" poster="img/hero-poster.jpg"
-               autoplay muted loop playsinline preload="metadata"
-               aria-label="Бенто-торт в коробке, короткое видео"></video>
-        <figcaption>Бенто-торт · 2 500 ₽</figcaption>
-      </figure>
+
+      <div class="hero-art">
+        <figure class="hero-photo">
+          <video class="hero-video" src="img/hero.mp4" poster="img/hero-poster.jpg"
+                 autoplay muted loop playsinline preload="metadata"
+                 aria-label="Бенто-торт в коробке, короткое видео"></video>
+          <figcaption>Бенто-торт · 2 500 ₽</figcaption>
+        </figure>
+        <figure class="hero-tilt">
+          <img src="img/bento.webp" alt="Бенто-торт с кремовыми розами" width="333" height="400" loading="lazy">
+        </figure>
+        <span class="hero-sticker">с 8:00<br>до 15:00</span>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Бенто-торты</span><i>·</i><span>Печать на торте</span><i>·</i>
+        <span>Детские торты</span><i>·</i><span>Чизкейк</span><i>·</i>
+        <span>Наполеон</span><i>·</i><span>Кейк-попсы</span><i>·</i>
+        <span>Пироги</span><i>·</i><span>Свадебные</span><i>·</i>
+        <span>Бенто-торты</span><i>·</i><span>Печать на торте</span><i>·</i>
+        <span>Детские торты</span><i>·</i><span>Чизкейк</span><i>·</i>
+        <span>Наполеон</span><i>·</i><span>Кейк-попсы</span><i>·</i>
+        <span>Пироги</span><i>·</i><span>Свадебные</span><i>·</i>
+      </div>
+    </div>
+
+    <div class="wrap promises">
+      <article>
+        <span class="promise-num">01</span>
+        <h3>Только на заказ</h3>
+        <p>Ничего не стоит в витрине со вчера — собираем в день выдачи.</p>
+      </article>
+      <article>
+        <span class="promise-num">02</span>
+        <h3>Свои рецепты</h3>
+        <p>Сливочное масло, сливки и ягоды. Без растительных смесей.</p>
+      </article>
+      <article>
+        <span class="promise-num">03</span>
+        <h3>Яндекс Доставка</h3>
+        <p>Самовывоз на Островитянова или курьер по Москве — как удобнее.</p>
+      </article>
     </div>
 
     <div class="wrap">
       <div class="menu-head">
-        <h2>Витрина</h2>
+        <div>
+          <p class="kicker">Витрина</p>
+          <h2>Что мы печём</h2>
+        </div>
         <a class="sec-link" href="https://vk.ru/market-129568908">вся витрина во ВКонтакте →</a>
       </div>
 
@@ -320,29 +366,47 @@
           </div>
         </li>
       </ul>
+
+      <div class="cta-band">
+        <div class="cta-text">
+          <h3>Не нашли нужный торт?</h3>
+          <p>Соберём под ваш повод: дата, вкус, идея — обсудим в переписке.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="link-btn light" href="https://wa.me/79265560883">WhatsApp</a>
+          <a class="link-btn light" href="https://t.me/elina030603">Telegram</a>
+          <a class="link-btn light" href="tel:+79265560883">Позвонить</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
-    <div class="wrap narrow">
-      <p class="kicker">О студии</p>
-      <h2>Маленькая кондитерская,<br>большая ответственность</h2>
-      <p class="lede">
-        Это не фабрика и не витрина на потоке. Каждый торт собирается под заказ, руками,
-        в день, когда его забирают. Поэтому в меню нет «вчерашнего».
-      </p>
-      <ul class="check">
-        <li>Сливочное масло, сливки и ягоды — без растительных смесей.</li>
-        <li>Есть позиции без глютена: скажите об этом при заказе.</li>
-        <li>Печать на торте — фото, рисунок, поздравление.</li>
-        <li>Предзаказ лучше за 1–2 дня; срочные обсуждаем отдельно.</li>
-      </ul>
-      <dl class="facts">
-        <div><dt>39</dt><dd>отзывов на Яндекс.Картах</dd></div>
-        <div><dt>1 372</dt><dd>подписчика во ВКонтакте</dd></div>
-        <div><dt>8:00</dt><dd>открываемся</dd></div>
-        <div><dt>15:00</dt><dd>закрываемся</dd></div>
-      </dl>
+    <div class="wrap about">
+      <figure class="about-photo">
+        <img src="img/edinorozhik.webp" alt="Детский торт «Единорожик»" width="333" height="400" loading="lazy">
+        <figcaption>Детский «Единорожик» · 8 000 ₽</figcaption>
+      </figure>
+      <div class="about-text">
+        <p class="kicker">О студии</p>
+        <h2>Маленькая кондитерская,<br>большая ответственность</h2>
+        <p class="lede">
+          Это не фабрика и не витрина на потоке. Каждый торт собирается под заказ, руками,
+          в день, когда его забирают. Поэтому в меню нет «вчерашнего».
+        </p>
+        <ul class="check">
+          <li>Сливочное масло, сливки и ягоды — без растительных смесей.</li>
+          <li>Есть позиции без глютена: скажите об этом при заказе.</li>
+          <li>Печать на торте — фото, рисунок, поздравление.</li>
+          <li>Предзаказ лучше за 1–2 дня; срочные обсуждаем отдельно.</li>
+        </ul>
+        <dl class="facts">
+          <div><dt>39</dt><dd>отзывов на Яндекс.Картах</dd></div>
+          <div><dt>1 372</dt><dd>подписчика во ВКонтакте</dd></div>
+          <div><dt>8:00</dt><dd>открываемся</dd></div>
+          <div><dt>15:00</dt><dd>закрываемся</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -362,6 +426,24 @@
           <p class="dim">Слот согласуем заранее, чтобы торт приехал к нужному времени.</p>
         </article>
       </div>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <h3>Пишете нам</h3>
+          <p>Дата, повод, вкус и вес. Референс — если есть.</p>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <h3>Согласуем</h3>
+          <p>Эскиз, состав и цену. Правки — до старта работы.</p>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <h3>Получаете</h3>
+          <p>Самовывоз или Яндекс Доставка к нужному часу.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -381,15 +463,38 @@
         <a class="link-btn" href="https://t.me/elina030603">Telegram</a>
         <a class="link-btn muted" href="tel:+79265560883">Позвонить</a>
       </div>
+
+      <div class="contacts-gallery">
+        <img src="img/p01.webp" alt="Торт для мамочки" loading="lazy">
+        <img src="img/p11.webp" alt="Детский торт «Единорожик»" loading="lazy">
+        <img src="img/p15.webp" alt="Чизкейк New-York" loading="lazy">
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <span class="foot-mark">Тортелье</span>
-    <span>© <span id="year">2026</span> · Москва, Островитянова, 9к4</span>
+  <div class="wrap foot-grid">
+    <div>
+      <span class="foot-mark">Тортелье</span>
+      <p class="foot-note">Кондитерская студия на юге Москвы. Торты на заказ, ежедневно с 8:00 до 15:00.</p>
+    </div>
+    <div class="foot-col">
+      <span class="foot-label">Контакты</span>
+      <a href="tel:+79265560883">+7 926 556-08-83</a>
+      <a href="https://t.me/elina030603">Telegram</a>
+      <a href="https://wa.me/79265560883">WhatsApp</a>
+    </div>
+    <div class="foot-col">
+      <span class="foot-label">Где мы</span>
+      <span>Москва, Островитянова, 9к4</span>
+      <a href="https://vk.ru/market-129568908">Витрина ВКонтакте</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="year">2026</span> Тортелье</span>
+    <span>Островитянова, 9к4</span>
   </div>
 </footer>
 
