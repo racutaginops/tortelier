@@ -92,54 +92,230 @@
         <a class="sec-link" href="https://vk.ru/market-129568908">вся витрина во ВКонтакте →</a>
       </div>
 
-      <ul class="menu">
-        <li>
-          <img src="img/bento.webp" alt="Бенто-торт с надписью" width="333" height="400" loading="lazy">
-          <div class="menu-body">
+      <div class="filters" role="group" aria-label="Категории">
+        <button class="filter is-active" data-filter="all">Все</button>
+        <button class="filter" data-filter="cakes">Торты</button>
+        <button class="filter" data-filter="bento">Бенто</button>
+        <button class="filter" data-filter="pastry">Пирожные</button>
+        <button class="filter" data-filter="pies">Пироги</button>
+      </div>
+
+      <ul class="catalog">
+        <li class="item" data-cat="cakes">
+          <figure class="item-photo">
+            <img src="img/p11.webp" alt="Детский торт «Единорожик»" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Детский торт «Единорожик»</h3>
+            <span class="price">8 000 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="cakes">
+          <figure class="item-photo">
+            <img src="img/p02.webp" alt="Медовый с малиной 3 кг" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Медовый с малиной 3 кг</h3>
+            <span class="price">11 500 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="cakes">
+          <figure class="item-photo">
+            <img src="img/p14.webp" alt="Торт «Медовый»" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Торт «Медовый»</h3>
+            <span class="price">3 500 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="cakes">
+          <figure class="item-photo">
+            <img src="img/p08.webp" alt="Торт «Митра» 3 кг" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Торт «Митра» 3 кг</h3>
+            <span class="price">13 500 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="cakes">
+          <figure class="item-photo">
+            <img src="img/p16.webp" alt="Торт «Наполеон»" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Торт «Наполеон»</h3>
+            <span class="price">3 500 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="cakes">
+          <figure class="item-photo">
+            <img src="img/p10.webp" alt="Торт «Свадебный» 3,5 кг" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Торт «Свадебный» 3,5 кг</h3>
+            <span class="price">13 500 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="cakes">
+          <figure class="item-photo">
+            <img src="img/p05.webp" alt="Торт «Юбилейный» 5 кг" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Торт «Юбилейный» 5 кг</h3>
+            <span class="price">18 000 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="cakes">
+          <figure class="item-photo">
+            <img src="img/p12.webp" alt="Торт Наполеон ягодный" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Торт Наполеон ягодный</h3>
+            <span class="price">8 000 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="cakes">
+          <figure class="item-photo">
+            <img src="img/p01.webp" alt="Торт для мамочки 2 кг" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Торт для мамочки 2 кг</h3>
+            <span class="price">8 000 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="cakes">
+          <figure class="item-photo">
+            <img src="img/p04.webp" alt="Торт с печатью 1 кг" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Торт с печатью 1 кг</h3>
+            <span class="price">4 000 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="cakes">
+          <figure class="item-photo">
+            <img src="img/p07.webp" alt="Торт тематический 2 кг" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Торт тематический 2 кг</h3>
+            <span class="price">7 500 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="cakes">
+          <figure class="item-photo">
+            <img src="img/p09.webp" alt="Торт тематический 2 кг" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Торт тематический 2 кг</h3>
+            <span class="price">7 500 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="bento">
+          <figure class="item-photo">
+            <img src="img/p17.webp" alt="Бенто Торт" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Бенто Торт</h3>
+            <span class="price">2 900 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="bento">
+          <figure class="item-photo">
+            <img src="img/p03.webp" alt="Бенто-торт" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
             <h3>Бенто-торт</h3>
-            <p>Мини-торт на двоих: крем, надпись, свеча и коробка.</p>
+            <span class="price">2 500 ₽</span>
           </div>
-          <span class="price">2 500 ₽</span>
         </li>
-        <li>
-          <img src="img/pechat.webp" alt="Торт с печатью" width="333" height="400" loading="lazy">
-          <div class="menu-body">
-            <h3>Торт с печатью</h3>
-            <p>Фото или картинка на сахарной бумаге, 1 кг.</p>
+        <li class="item" data-cat="bento">
+          <figure class="item-photo">
+            <img src="img/p06.webp" alt="Бенто-торт" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Бенто-торт</h3>
+            <span class="price">2 500 ₽</span>
           </div>
-          <span class="price">4 000 ₽</span>
         </li>
-        <li>
-          <img src="img/edinorozhik.webp" alt="Детский торт «Единорожик»" width="333" height="400" loading="lazy">
-          <div class="menu-body">
-            <h3>Детский «Единорожик»</h3>
-            <p>С фигурками, зефиром и декором под вашу тему.</p>
+        <li class="item" data-cat="pastry">
+          <figure class="item-photo">
+            <img src="img/p23.webp" alt="Анна Павлова" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Анна Павлова</h3>
+            <span class="price">550 ₽</span>
           </div>
-          <span class="price">8 000 ₽</span>
         </li>
-        <li>
-          <img src="img/napoleon.webp" alt="Наполеон ягодный" width="333" height="400" loading="lazy">
-          <div class="menu-body">
-            <h3>Наполеон ягодный</h3>
-            <p>Тонкие слои, заварной крем, малина и клубника.</p>
-          </div>
-          <span class="price">8 000 ₽</span>
-        </li>
-        <li>
-          <img src="img/cheesecake.webp" alt="Чизкейк New-York" width="333" height="400" loading="lazy">
-          <div class="menu-body">
-            <h3>Чизкейк New-York</h3>
-            <p>Плотный сливочный сыр, песочная основа, ягодный соус.</p>
-          </div>
-          <span class="price">6 000 ₽</span>
-        </li>
-        <li>
-          <img src="img/pops.webp" alt="Кейк-попсы" width="333" height="400" loading="lazy">
-          <div class="menu-body">
+        <li class="item" data-cat="pastry">
+          <figure class="item-photo">
+            <img src="img/p21.webp" alt="Кейк-попсы" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
             <h3>Кейк-попсы</h3>
-            <p>Бисквитные шарики на палочке в глазури и посыпке.</p>
+            <span class="price">200 ₽</span>
           </div>
-          <span class="price">200 ₽</span>
+        </li>
+        <li class="item" data-cat="pastry">
+          <figure class="item-photo">
+            <img src="img/p24.webp" alt="Меренговый рулет" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Меренговый рулет</h3>
+            <span class="price">3 500 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="pastry">
+          <figure class="item-photo">
+            <img src="img/p19.webp" alt="Муссовые пирожные" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Муссовые пирожные</h3>
+            <span class="price">550 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="pastry">
+          <figure class="item-photo">
+            <img src="img/p13.webp" alt="Пирожное «Картошка» с начинкой" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Пирожное «Картошка» с начинкой</h3>
+            <span class="price">200 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="pastry">
+          <figure class="item-photo">
+            <img src="img/p22.webp" alt="Пирожное Картошка" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Пирожное Картошка</h3>
+            <span class="price">250 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="pastry">
+          <figure class="item-photo">
+            <img src="img/p15.webp" alt="Чизкейк New-York" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Чизкейк New-York</h3>
+            <span class="price">6 000 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="pies">
+          <figure class="item-photo">
+            <img src="img/p20.webp" alt="Курник" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Курник</h3>
+            <span class="price">6 000 ₽</span>
+          </div>
+        </li>
+        <li class="item" data-cat="pies">
+          <figure class="item-photo">
+            <img src="img/p18.webp" alt="Пироги, пирожки и булочки" width="333" height="400" loading="lazy">
+          </figure>
+          <div class="item-info">
+            <h3>Пироги, пирожки и булочки</h3>
+            <span class="price">2 500 ₽</span>
+          </div>
         </li>
       </ul>
     </div>
