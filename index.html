@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#fdf7ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a56b45'/%3E%3Cpath d='M16 6c3.2 4 6 7.4 6 10.6A6 6 0 0 1 10 16.6C10 13.4 12.8 10 16 6z' fill='%23f8e6c8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=202612052033">
+<link rel="stylesheet" href="styles.css?v=20261205203651">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -868,160 +868,123 @@
       </ul>
 
       <div class="block-title-row">
-        <h3 class="block-title">Вкусы бисквитных тортов <span>наведите — покажем состав</span></h3>
+        <h3 class="block-title">Вкусы бисквитных тортов <span>нажмите на название — покажем состав</span></h3>
         <button class="flavor-toggle" type="button" id="flavor-toggle" aria-expanded="false">Раскрыть все</button>
       </div>
-      <ul class="flavor-legend">
-        <li><span>🍫</span>шоколад</li>
-        <li><span>🍓</span>ягоды</li>
-        <li><span>🍒</span>вишня</li>
-        <li><span>🥭</span>манго</li>
-        <li><span>🍋</span>цитрус</li>
-        <li><span>🍐</span>груша</li>
-        <li><span>🥜</span>орехи</li>
-        <li><span>🍯</span>мёд, карамель</li>
-        <li><span>🥛</span>крем</li>
-        <li><span>🍬</span>суфле</li>
-        <li><span>☕</span>кофе</li>
-        <li><span>🍦</span>сливочный</li>
-        <li><span>🥕</span>овощной</li>
-      </ul>
-      <ul class="flavor-grid">
+      <div class="flavor-cols">
+        <ul class="flavor-list">
+          <li class="flavor-group">Шоколадные</li>
           <li class="flavor">
             <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">01</span>
-              <span class="flavor-name">Ягодная сказка</span>
-              <span class="flavor-icons" aria-hidden="true">🍓 🥛</span>
-              <span class="flavor-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="flavor-body"><div><p>Ванильный бисквит, ягодная начинка (малина, клубника или манго-маракуйя), творожный крем-чиз.</p></div></div>
-          </li>
-          <li class="flavor">
-            <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">02</span>
               <span class="flavor-name">Шоколадный трюфель</span>
-              <span class="flavor-icons" aria-hidden="true">🍫 🥜</span>
               <span class="flavor-plus" aria-hidden="true">+</span>
             </button>
             <div class="flavor-body"><div><p>Шоколадный бисквит, шоколадный крем-мусс с ореховым пралине, фундук, миндаль.</p></div></div>
           </li>
           <li class="flavor">
             <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">03</span>
-              <span class="flavor-name">Птичье молоко</span>
-              <span class="flavor-icons" aria-hidden="true">🍬 🥛</span>
-              <span class="flavor-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="flavor-body"><div><p>Ванильный бисквит, крем-суфле «Птичье молоко» по ГОСТу с пониженным содержанием сахара.</p></div></div>
-          </li>
-          <li class="flavor">
-            <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">04</span>
               <span class="flavor-name">Шоколад-вишня</span>
-              <span class="flavor-icons" aria-hidden="true">🍫 🍒</span>
               <span class="flavor-plus" aria-hidden="true">+</span>
             </button>
             <div class="flavor-body"><div><p>Пористый мегашоколадный бисквит, вишнёвый соус, творожный крем-чиз.</p></div></div>
           </li>
           <li class="flavor">
             <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">05</span>
-              <span class="flavor-name">Сладкая морковь</span>
-              <span class="flavor-icons" aria-hidden="true">🥕 🍯</span>
+              <span class="flavor-name">Сникерс</span>
               <span class="flavor-plus" aria-hidden="true">+</span>
             </button>
-            <div class="flavor-body"><div><p>Бисквит-кекс с орешками, начинка карамель с голубикой или манго-маракуйя, крем-брюле на творожном сыре.</p></div></div>
+            <div class="flavor-body"><div><p>Шоколадный бисквит, хрустящий слой, сливочная карамель с арахисом, арахисовый крем-чиз.</p></div></div>
+          </li>
+          <li class="flavor-group">Ягодные</li>
+          <li class="flavor">
+            <button class="flavor-head" type="button" aria-expanded="false">
+              <span class="flavor-name">Ягодная сказка</span>
+              <span class="flavor-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="flavor-body"><div><p>Ванильный бисквит, ягодная начинка (малина, клубника или манго-маракуйя), творожный крем-чиз.</p></div></div>
           </li>
           <li class="flavor">
             <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">06</span>
-              <span class="flavor-name">Ванильное манго</span>
-              <span class="flavor-icons" aria-hidden="true">🥭 🍋</span>
-              <span class="flavor-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="flavor-body"><div><p>Ванильный бисквит, манговый крем с маракуйей, манговое кули с сублимированным манго, ягодный крем-чиз.</p></div></div>
-          </li>
-          <li class="flavor">
-            <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">07</span>
               <span class="flavor-name">Бархатная вишня</span>
-              <span class="flavor-icons" aria-hidden="true">🍒 🥛</span>
               <span class="flavor-plus" aria-hidden="true">+</span>
             </button>
             <div class="flavor-body"><div><p>Бисквит-кекс, вишнёвый соус, творожный крем-чиз.</p></div></div>
           </li>
           <li class="flavor">
             <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">08</span>
+              <span class="flavor-name">Ванильное мороженое</span>
+              <span class="flavor-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="flavor-body"><div><p>Тонкий бисквит на сгущённом молоке, свежие ягоды или ягодный соус, крем на маскарпоне.</p></div></div>
+          </li>
+        </ul>
+        <ul class="flavor-list">
+          <li class="flavor-group">Фруктовые и медовые</li>
+          <li class="flavor">
+            <button class="flavor-head" type="button" aria-expanded="false">
+              <span class="flavor-name">Ванильное манго</span>
+              <span class="flavor-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="flavor-body"><div><p>Ванильный бисквит, манговый крем с маракуйей, кули с сублимированным манго, ягодный крем-чиз.</p></div></div>
+          </li>
+          <li class="flavor">
+            <button class="flavor-head" type="button" aria-expanded="false">
+              <span class="flavor-name">Карамельная груша</span>
+              <span class="flavor-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="flavor-body"><div><p>Фруктовый бисквит с грушей конференс, орехами, корицей и мёдом, карамель с голубикой, крем-брюле.</p></div></div>
+          </li>
+          <li class="flavor">
+            <button class="flavor-head" type="button" aria-expanded="false">
+              <span class="flavor-name">Мильфей медовый</span>
+              <span class="flavor-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="flavor-body"><div><p>Медовые пышечки, сливочный крем на маскарпоне, ягодный декор.</p></div></div>
+          </li>
+          <li class="flavor-group">Сливочные и кофейные</li>
+          <li class="flavor">
+            <button class="flavor-head" type="button" aria-expanded="false">
+              <span class="flavor-name">Птичье молоко</span>
+              <span class="flavor-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="flavor-body"><div><p>Ванильный бисквит, крем-суфле «Птичье молоко» по ГОСТу с пониженным содержанием сахара.</p></div></div>
+          </li>
+          <li class="flavor">
+            <button class="flavor-head" type="button" aria-expanded="false">
               <span class="flavor-name">Тирамису</span>
-              <span class="flavor-icons" aria-hidden="true">☕ 🥛</span>
               <span class="flavor-plus" aria-hidden="true">+</span>
             </button>
             <div class="flavor-body"><div><p>Лёгкие бисквиты, сироп на кофе эспрессо, кофейная намелка, крем на маскарпоне.</p></div></div>
           </li>
           <li class="flavor">
             <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">09</span>
-              <span class="flavor-name">Ванильное мороженое</span>
-              <span class="flavor-icons" aria-hidden="true">🍦 🍓</span>
+              <span class="flavor-name">Сладкая морковь</span>
               <span class="flavor-plus" aria-hidden="true">+</span>
             </button>
-            <div class="flavor-body"><div><p>Тонкий бисквит на сгущённом молоке, свежие ягоды или ягодный соус, крем на маскарпоне.</p></div></div>
+            <div class="flavor-body"><div><p>Бисквит-кекс с орешками, начинка карамель с голубикой или манго-маракуйя, крем-брюле.</p></div></div>
           </li>
-          <li class="flavor">
-            <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">10</span>
-              <span class="flavor-name">Мильфей медовый</span>
-              <span class="flavor-icons" aria-hidden="true">🍯 🍓</span>
-              <span class="flavor-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="flavor-body"><div><p>Медовые пышечки, сливочный крем на маскарпоне, ягодный декор.</p></div></div>
-          </li>
-          <li class="flavor">
-            <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">11</span>
-              <span class="flavor-name">Карамельная груша</span>
-              <span class="flavor-icons" aria-hidden="true">🍐 🍯 🥜</span>
-              <span class="flavor-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="flavor-body"><div><p>Фруктовый бисквит с грушей конференс, орехами, корицей и мёдом, карамель с голубикой, крем-брюле на творожном сыре.</p></div></div>
-          </li>
-          <li class="flavor">
-            <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">12</span>
-              <span class="flavor-name">Сникерс</span>
-              <span class="flavor-icons" aria-hidden="true">🥜 🍫 🍯</span>
-              <span class="flavor-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="flavor-body"><div><p>Шоколадный бисквит, хрустящий слой, сливочная карамель с арахисом, арахисовый крем-чиз.</p></div></div>
-          </li>
-      </ul>
+        </ul>
+      </div>
 
       <h3 class="block-title">Вкусы муссовых тортов</h3>
-      <ul class="flavor-grid flavor-grid--mousse">
-          <li class="flavor flavor--mousse">
+      <ul class="flavor-list">
+          <li class="flavor">
             <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">01</span>
               <span class="flavor-name">Манго / маракуйя</span>
-              <span class="flavor-icons" aria-hidden="true">🥭 🍋</span>
               <span class="flavor-plus" aria-hidden="true">+</span>
             </button>
             <div class="flavor-body"><div><p>Фисташковый бисквит, компоте манго-маракуйя, хрустящий слой, мусс манго-маракуйя.</p></div></div>
           </li>
-          <li class="flavor flavor--mousse">
+          <li class="flavor">
             <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">02</span>
               <span class="flavor-name">Малина / фисташка</span>
-              <span class="flavor-icons" aria-hidden="true">🍓 🥜</span>
               <span class="flavor-plus" aria-hidden="true">+</span>
             </button>
             <div class="flavor-body"><div><p>Бисквит «Джоконда» на миндальной муке, конфе малина, хрустящий слой, фисташковый мусс.</p></div></div>
           </li>
-          <li class="flavor flavor--mousse">
+          <li class="flavor">
             <button class="flavor-head" type="button" aria-expanded="false">
-              <span class="flavor-num">03</span>
               <span class="flavor-name">Сникерс</span>
-              <span class="flavor-icons" aria-hidden="true">🍫 🥜 🍯</span>
               <span class="flavor-plus" aria-hidden="true">+</span>
             </button>
             <div class="flavor-body"><div><p>Шоколадный бисквит с молочным шоколадом, ванильный сюпрем, солёная карамель с арахисом и таитянской ванилью, хрустящий слой, мусс на молочном шоколаде и арахисовой пасте без сахара.</p></div></div>
@@ -1242,7 +1205,7 @@
 <button class="float-cta" id="float-cta" type="button" aria-label="Заказать торт">
   <span class="float-cta-dot"></span>Заказать торт
 </button>
-<script src="script.js?v=202612052033"></script>
+<script src="script.js?v=20261205203651"></script>
 </body>
 </html>
 

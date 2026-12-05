@@ -412,116 +412,47 @@ p { margin: 0 0 1em; }
 .portion-list b { font-weight: 500; }
 .portion-list span { font-family: var(--serif); font-size: 1.12rem; color: var(--accent); white-space: nowrap; }
 
-.flavor-grid {
-  list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 1.4vw, 16px); margin: 0; padding: 0;
+/* ---------- вкусы: список как меню ---------- */
+
+.flavor-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 3.6vw, 56px); }
+@media (max-width: 900px) { .flavor-cols { grid-template-columns: 1fr; } }
+
+.flavor-list {
+  list-style: none; margin: 0; padding: 0;
+  border-top: 1px solid var(--line);
 }
-.flavor {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  overflow: hidden; transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
-}
-.flavor:hover, .flavor:focus-within, .flavor.is-open {
-  border-color: rgba(185, 112, 60, .5);
-  box-shadow: 0 20px 34px -28px rgba(42, 31, 24, .85);
-  transform: translateY(-2px);
-}
+.flavor { border-bottom: 1px solid var(--line); }
 .flavor-head {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center;
-  gap: 10px; width: 100%; padding: 15px 16px;
-  background: none; border: 0; cursor: pointer; text-align: left; font: inherit; color: inherit;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; padding: 15px 0; background: none; border: 0; cursor: pointer;
+  text-align: left; font: inherit; color: inherit;
 }
-.flavor-num { font-size: .68rem; letter-spacing: .16em; color: var(--accent); }
-.flavor-name { font-family: var(--serif); font-size: 1.22rem; line-height: 1.15; }
-.flavor-icons { font-size: .95rem; letter-spacing: .08em; opacity: .9; filter: saturate(.85); }
+.flavor-name { font-family: var(--serif); font-size: clamp(1.15rem, 1.7vw, 1.36rem); line-height: 1.2; transition: color .2s ease; }
+.flavor-head:hover .flavor-name, .flavor.is-open .flavor-name { color: var(--accent); }
 .flavor-plus {
-  width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line);
-  display: grid; place-items: center; font-size: 1rem; line-height: 1; color: var(--muted);
-  transition: transform .3s ease, background .3s ease, color .3s ease, border-color .3s ease;
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1rem; line-height: 1;
+  color: var(--accent); border: 1px solid rgba(185, 112, 60, .35);
+  transition: transform .3s ease, background .3s ease, color .3s ease;
 }
-.flavor:hover .flavor-plus, .flavor:focus-within .flavor-plus, .flavor.is-open .flavor-plus {
+.flavor.is-open .flavor-plus, .flavor:hover .flavor-plus {
   transform: rotate(45deg); background: var(--accent); border-color: var(--accent); color: #fff8ee;
 }
-.flavor-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 16px; }
-.flavor-tags span {
-  font-size: .72rem; letter-spacing: .03em; color: var(--muted);
-  background: var(--bg-2); border-radius: 999px; padding: 4px 10px;
-}
-.flavor-legend {
-  list-style: none; display: flex; flex-wrap: wrap; gap: 8px 16px;
-  margin: 0 0 clamp(14px, 2vw, 20px); padding: 0;
-}
-.flavor-legend li {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: .78rem; color: var(--muted);
-}
-.flavor-legend span { font-size: .95rem; }
-
-.flavor-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.flavor-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
 .flavor-body > div { overflow: hidden; }
 .flavor-body p {
-  margin: 0 18px 16px; padding: 12px 0 0;
-  border-top: 1px dashed rgba(185, 112, 60, .25);
-  font-size: .9rem; line-height: 1.5; color: var(--muted);
+  margin: 0 0 16px; max-width: 62ch;
+  font-size: .95rem; line-height: 1.62; color: #5c4839;
 }
-.flavor:hover .flavor-body,
-.flavor:focus-within .flavor-body,
 .flavor.is-open .flavor-body { grid-template-rows: 1fr; }
 
-.flavor--mousse { background: var(--bg-2); border-color: rgba(185, 112, 60, .2); }
-
-@media (max-width: 1000px) {
-  .flavor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.flavor-group {
+  padding: 22px 0 8px; font-size: .7rem; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--accent);
 }
-@media (max-width: 700px) {
-  .flavor-grid { grid-template-columns: 1fr; }
-}
+.flavor-group:first-child { padding-top: 16px; }
 
-/* ---------- мобильное меню ---------- */
-
-.bar-right { display: flex; align-items: center; gap: 16px; }
-.burger {
-  display: none; flex-direction: column; justify-content: center; gap: 5px;
-  width: 44px; height: 44px; padding: 0 10px; border: 0; background: none; cursor: pointer;
-}
-.burger span { display: block; height: 1.5px; background: var(--ink); border-radius: 2px; transition: transform .2s ease, opacity .2s ease; }
-.burger.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-.burger.is-open span:nth-child(2) { opacity: 0; }
-.burger.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-.drawer { position: fixed; inset: 0; z-index: 200; }
-.drawer[hidden] { display: none; }
-.drawer::before { content: ""; position: absolute; inset: 0; background: rgba(42, 31, 24, .45); }
-.drawer-panel {
-  position: absolute; inset: 0 auto 0 0; width: min(360px, 86vw);
-  background: var(--bg); display: flex; flex-direction: column;
-  padding: 18px 22px 26px; overflow-y: auto;
-  box-shadow: 24px 0 60px -30px rgba(42, 31, 24, .6);
-  animation: drawer-in .25s ease;
-}
-@keyframes drawer-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
-.drawer-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-.drawer-title { font-family: var(--serif); font-size: 1.5rem; }
-.drawer-close { border: 0; background: none; font-size: 1.9rem; line-height: 1; cursor: pointer; color: var(--muted); }
-.drawer-nav { display: flex; flex-direction: column; }
-.drawer-nav a {
-  padding: 15px 0; border-bottom: 1px solid var(--line);
-  color: var(--ink); text-decoration: none; font-size: 1.02rem; letter-spacing: .02em;
-}
-.drawer-nav a:active { color: var(--accent); }
-.drawer-foot { margin-top: auto; padding-top: 24px; }
-.drawer-phone { display: block; font-family: var(--serif); font-size: 1.4rem; color: var(--ink); text-decoration: none; margin-bottom: 10px; }
-.drawer-links { display: flex; gap: 16px; margin-bottom: 14px; }
-.drawer-links a { color: var(--accent); text-decoration: none; font-size: .9rem; border-bottom: 1px solid rgba(185, 112, 60, .4); }
-.drawer-note { font-size: .78rem; color: var(--muted); line-height: 1.5; margin: 0; }
-
-@media (max-width: 900px) {
-  .tabs-wrap { display: none; }
-  .burger { display: flex; }
-  body.is-drawer { overflow: hidden; }
-}
-
-/* ---------- кнопка раскрытия + читаемость вкусов ---------- */
+/* ---------- кнопка раскрытия вкусов ---------- */
 
 .block-title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .block-title-row .block-title { flex: 1 1 auto; }
@@ -534,9 +465,6 @@ p { margin: 0 0 1em; }
 }
 .flavor-toggle:hover { color: var(--ink); border-color: var(--accent); background: #fff; }
 
-.flavor-body p { font-size: .95rem; line-height: 1.62; color: #5c4839; }
-.flavor-tags span { font-size: .75rem; color: #6a5546; }
-
 /* ---------- галерея работ ---------- */
 
 .gal-band { background: #2f231b; color: #f7ead9; padding: clamp(34px, 4.4vw, 56px) 0 clamp(30px, 4vw, 48px); }
@@ -544,7 +472,6 @@ p { margin: 0 0 1em; }
 .gal-band h2 { color: #fff8ee; margin: 0; font-size: clamp(2rem, 3.2vw, 2.9rem); }
 .gal-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; flex-wrap: wrap; margin-bottom: clamp(18px, 2.4vw, 28px); }
 .gal-note { margin: 0; color: rgba(247, 234, 217, .7); font-size: .9rem; max-width: 34ch; }
-
 .gal-strip {
   display: flex; gap: clamp(10px, 1.4vw, 16px);
   overflow-x: auto; scroll-snap-type: x mandatory;
