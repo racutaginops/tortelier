@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#fdf7ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a56b45'/%3E%3Cpath d='M16 6c3.2 4 6 7.4 6 10.6A6 6 0 0 1 10 16.6C10 13.4 12.8 10 16 6z' fill='%23f8e6c8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=202612051406">
+<link rel="stylesheet" href="styles.css?v=202612052007">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,7 +38,7 @@
     "Mo-Fr 08:00-17:00",
     "Sa-Su 08:00-15:00"
   ],
-  "priceRange": "200–8000 ₽",
+  "priceRange": "100–8000 ₽",
   "currenciesAccepted": "RUB",
   "sameAs": [
     "https://vk.ru/market-129568908",
@@ -70,7 +70,12 @@
         <em>кондитерская студия · Москва</em>
       </span>
     </a>
-    <a class="bar-phone" href="tel:+79265560883">+7 926 556-08-83</a>
+    <div class="bar-right">
+      <a class="bar-phone" href="tel:+79265560883">+7 926 556-08-83</a>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -79,6 +84,7 @@
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-panel="panel-home">Главная</button>
       <button class="tab" role="tab" id="tab-vitrina" aria-controls="panel-vitrina" aria-selected="false" data-panel="panel-vitrina" tabindex="-1">Витрина</button>
+      <button class="tab" role="tab" id="tab-flavors" aria-controls="panel-flavors" aria-selected="false" data-panel="panel-flavors" tabindex="-1">Вкусы и цены</button>
       <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" data-panel="panel-about" tabindex="-1">О студии</button>
       <button class="tab" role="tab" id="tab-delivery" aria-controls="panel-delivery" aria-selected="false" data-panel="panel-delivery" tabindex="-1">Доставка</button>
       <button class="tab" role="tab" id="tab-contacts" aria-controls="panel-contacts" aria-selected="false" data-panel="panel-contacts" tabindex="-1">Контакты</button>
@@ -101,7 +107,7 @@
         <ul class="chips">
           <li>Ручная работа</li>
           <li>Есть без глютена</li>
-          <li>Предзаказ за 1–2 дня</li>
+          <li>Предзаказ за 3–4 дня</li>
         </ul>
         <div class="hero-links">
           <a class="link-btn" href="#contacts" data-tab="panel-contacts">Заказать</a>
@@ -188,19 +194,19 @@
           <li data-order-title="Прага" data-order-price="цена по запросу" tabindex="0" role="button" aria-label="Заказать: Прага">
             <span class="ph"><img src="img/hi/sign-praga.webp" alt="Прага" width="600" height="800" loading="lazy"></span>
             <span>Прага</span>
-            <em>Шоколадный бисквит и крем — классика, которую узнают с первого куска</em>
+            <em>Шоколадный бисквит, крем на сгущёнке, глазурь и лёгкая нотка коньяка</em>
             <b class="fresh-price">цена по запросу</b>
           </li>
           <li data-order-title="Наполеон" data-order-price="3 500 ₽" tabindex="0" role="button" aria-label="Заказать: Наполеон">
             <span class="ph"><img src="img/hi/sign-napoleon.webp" alt="Наполеон" width="600" height="800" loading="lazy"></span>
             <span>Наполеон</span>
-            <em>Тонкий слоёный корж и заварной крем, собираем в день выдачи</em>
+            <em>Многослойный: тонкие хрустящие коржи, заварной крем, настаивается до мягкости</em>
             <b class="fresh-price">3 500 ₽</b>
           </li>
           <li data-order-title="Бенто-торт" data-order-price="от 2 500 ₽" tabindex="0" role="button" aria-label="Заказать: Бенто-торт">
             <span class="ph"><img src="img/hi/sign-bento.webp" alt="Бенто-торт" width="950" height="1266" loading="lazy"></span>
             <span>Бенто-торт</span>
-            <em>Маленький торт с печатью по фото: рисунок, надпись, поздравление</em>
+            <em>400 г на 1–2 человек · печать, надпись, ложечка и свечка в комплекте</em>
             <b class="fresh-price">от 2 500 ₽</b>
           </li>
           <li data-order-title="Торт-сфера" data-order-price="цена по запросу" tabindex="0" role="button" aria-label="Заказать: Торт-сфера">
@@ -796,6 +802,83 @@
     </div>
   </section>
 
+  <section class="panel" id="panel-flavors" role="tabpanel" aria-labelledby="tab-flavors" hidden>
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <p class="kicker">Вкусы и цены</p>
+          <h2>Что внутри и сколько стоит</h2>
+        </div>
+      </div>
+
+      <div class="price-grid">
+        <article class="price-card">
+          <p class="kicker">Муссовые торты</p>
+          <p class="price-big">4 000 ₽<span>/ кг</span></p>
+          <p class="dim">Минимальный вес — 1 кг</p>
+        </article>
+        <article class="price-card">
+          <p class="kicker">Бисквитные торты</p>
+          <p class="price-big">3 000 ₽<span>/ кг</span></p>
+          <p class="dim">Минимальный вес — 1,5 кг</p>
+        </article>
+        <article class="price-card">
+          <p class="kicker">Декор</p>
+          <p class="price-big">от 500 ₽</p>
+          <p class="dim">Печать, фигурки, надписи — считаем отдельно</p>
+        </article>
+        <article class="price-card">
+          <p class="kicker">Срок</p>
+          <p class="price-big">3–4 дня</p>
+          <p class="dim">Срочные — за 1–2 дня, день в день — по возможности</p>
+        </article>
+      </div>
+
+      <h3 class="block-title">Порционные десерты <span>заказ от 6 штук</span></h3>
+      <ul class="portion-list">
+        <li><b>Муссовые пирожные</b><span>400 ₽ / шт</span></li>
+        <li><b>Картошка</b><span>от 100 ₽ / шт</span></li>
+        <li><b>Макаронс</b><span>от 150 ₽ / шт</span></li>
+        <li><b>Капкейки</b><span>от 350 ₽ / шт</span></li>
+        <li><b>Трайфлы</b><span>от 350 ₽ / шт</span></li>
+      </ul>
+
+      <h3 class="block-title">Вкусы бисквитных тортов</h3>
+      <ul class="flavor-grid">
+          <li><h3>Ягодная сказка</h3><p>Ванильный бисквит, ягодная начинка (малина / клубника / манго-маракуйя), творожный крем-чиз.</p></li>
+          <li><h3>Шоколадный трюфель</h3><p>Шоколадный бисквит, шоколадный крем-мусс с ореховым пралине, фундук, миндаль.</p></li>
+          <li><h3>Птичье молоко</h3><p>Ванильный бисквит, крем-суфле «Птичье молоко» по ГОСТу с пониженным содержанием сахара.</p></li>
+          <li><h3>Шоколад-вишня</h3><p>Пористый мегашоколадный бисквит, вишнёвый соус, творожный крем-чиз.</p></li>
+          <li><h3>Сладкая морковь</h3><p>Бисквит-кекс с орешками, начинка карамель с голубикой или манго-маракуйя, крем-брюле на творожном сыре.</p></li>
+          <li><h3>Ванильное манго</h3><p>Ванильный бисквит, манговый крем с маракуйей, кули с сублимированным манго, ягодный крем-чиз.</p></li>
+          <li><h3>Бархатная вишня</h3><p>Бисквит-кекс, вишнёвый соус, творожный крем-чиз.</p></li>
+          <li><h3>Тирамису</h3><p>Лёгкие бисквиты, сироп на кофе эспрессо, кофейная намелка, крем на маскарпоне.</p></li>
+          <li><h3>Ванильное мороженое</h3><p>Тонкий бисквит на сгущённом молоке, свежие ягоды или ягодный соус, крем на маскарпоне.</p></li>
+          <li><h3>Мильфей медовый</h3><p>Медовые пышечки, сливочный крем на маскарпоне, ягодный декор.</p></li>
+          <li><h3>Карамельная груша</h3><p>Фруктовый бисквит с грушей конференс, орехами, корицей и мёдом, карамель с голубикой, крем-брюле.</p></li>
+          <li><h3>Сникерс</h3><p>Шоколадный бисквит, хрустящий слой, сливочная карамель с арахисом, арахисовый крем-чиз.</p></li>
+      </ul>
+
+      <h3 class="block-title">Вкусы муссовых тортов</h3>
+      <ul class="flavor-grid flavor-grid--mousse">
+          <li><h3>Манго / маракуйя</h3><p>Фисташковый бисквит · компоте манго-маракуйя · хрустящий слой · мусс манго-маракуйя.</p></li>
+          <li><h3>Малина / фисташка</h3><p>Бисквит «Джоконда» на миндальной муке · конфе малина · хрустящий слой · фисташковый мусс.</p></li>
+          <li><h3>Сникерс</h3><p>Шоколадный бисквит с молочным шоколадом · ванильный сюпрем · солёная карамель с арахисом и ванилью · хрустящий слой · мусс на молочном шоколаде и арахисовой пасте.</p></li>
+      </ul>
+
+      <div class="cta-band">
+        <div class="cta-text">
+          <h3>Не выбрали вкус?</h3>
+          <p>Расскажите повод и дату — предложим два-три варианта под ваш случай.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="link-btn light" href="https://wa.me/79265560883">WhatsApp</a>
+          <a class="link-btn light" href="tel:+79265560883">Позвонить</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="panel panel-band" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
     <div class="wrap about">
       <figure class="about-photo">
@@ -811,9 +894,9 @@
         </p>
         <ul class="check">
           <li>Сливочное масло, сливки и ягоды — без растительных смесей.</li>
-          <li>Есть позиции без глютена: скажите об этом при заказе.</li>
-          <li>Печать на торте — фото, рисунок, поздравление.</li>
-          <li>Предзаказ лучше за 1–2 дня; срочные обсуждаем отдельно.</li>
+          <li>Есть позиции без глютена и без лактозы: скажите об этом при заказе.</li>
+          <li>Печать на торте: фото, сахарная картинка, шоколадная открытка, макет по вашему эскизу.</li>
+          <li>Предзаказ за 3–4 дня. Срочный — за 1–2 дня, день в день — если успеваем.</li>
         </ul>
         <p class="about-quote">«Красивый торт — половина дела. Вторая половина — чтобы его хотелось доесть».</p>
         <dl class="facts">
@@ -969,10 +1052,35 @@
     <text x="100" y="114" text-anchor="middle" font-size="9" letter-spacing="2.4" fill="currentColor">ПН–ПТ 8–17 · СБ–ВС 8–15</text>
   </svg>
 </div>
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Меню сайта">
+    <div class="drawer-top">
+      <span class="drawer-title">Тортелье</span>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Закрыть меню">×</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#home" data-tab="panel-home">Главная</a>
+      <a href="#vitrina" data-tab="panel-vitrina">Витрина</a>
+      <a href="#flavors" data-tab="panel-flavors">Вкусы и цены</a>
+      <a href="#about" data-tab="panel-about">О студии</a>
+      <a href="#delivery" data-tab="panel-delivery">Доставка</a>
+      <a href="#contacts" data-tab="panel-contacts">Контакты</a>
+    </nav>
+    <div class="drawer-foot">
+      <a class="drawer-phone" href="tel:+79265560883">+7 926 556-08-83</a>
+      <div class="drawer-links">
+        <a href="https://wa.me/79265560883">WhatsApp</a>
+        <a href="https://t.me/elina030603">Telegram</a>
+      </div>
+      <p class="drawer-note">Пн–пт 8:00–17:00 · сб–вс 8:00–15:00<br>Москва, Островитянова 9к4</p>
+    </div>
+  </div>
+</div>
+
 <button class="float-cta" id="float-cta" type="button" aria-label="Заказать торт">
   <span class="float-cta-dot"></span>Заказать торт
 </button>
-<script src="script.js?v=202612051406"></script>
+<script src="script.js?v=202612052007"></script>
 </body>
 </html>
 

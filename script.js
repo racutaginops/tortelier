@@ -247,5 +247,47 @@
     }, 4000);
   }
 
+  // ---------- мобильное меню ----------
+  var burger = document.getElementById("burger");
+  var drawer = document.getElementById("drawer");
+  var drawerClose = document.getElementById("drawer-close");
+
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.setAttribute("hidden", "");
+    document.body.classList.remove("is-drawer");
+    if (burger) {
+      burger.classList.remove("is-open");
+      burger.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function openDrawer() {
+    if (!drawer) return;
+    drawer.removeAttribute("hidden");
+    document.body.classList.add("is-drawer");
+    if (burger) {
+      burger.classList.add("is-open");
+      burger.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  if (burger && drawer) {
+    burger.addEventListener("click", function () {
+      if (drawer.hasAttribute("hidden")) openDrawer();
+      else closeDrawer();
+    });
+    if (drawerClose) drawerClose.addEventListener("click", closeDrawer);
+    drawer.addEventListener("click", function (e) {
+      if (e.target === drawer) closeDrawer();
+    });
+    drawer.querySelectorAll("[data-tab]").forEach(function (link) {
+      link.addEventListener("click", closeDrawer);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeDrawer();
+    });
+  }
+
 })();
 

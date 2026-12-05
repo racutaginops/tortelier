@@ -383,6 +383,95 @@ p { margin: 0 0 1em; }
   .rev-grid { grid-template-columns: 1fr; }
 }
 
+/* ---------- вкусы и цены ---------- */
+
+.price-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 18px); margin: clamp(16px, 2vw, 24px) 0 clamp(28px, 3.4vw, 40px);
+}
+.price-card {
+  background: var(--bg-2); border: 1px solid rgba(185, 112, 60, .16);
+  border-radius: 14px; padding: clamp(16px, 2vw, 22px);
+}
+.price-big { font-family: var(--serif); font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.05; margin: 6px 0 8px; color: var(--accent); }
+.price-big span { font-size: .55em; color: var(--muted); }
+.price-card .dim { margin: 0; font-size: .84rem; }
+
+.block-title {
+  font-family: var(--serif); font-size: clamp(1.5rem, 2.2vw, 2rem);
+  margin: clamp(22px, 3vw, 34px) 0 clamp(12px, 1.6vw, 18px);
+  padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+.block-title span { font-family: var(--sans); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-left: 10px; }
+
+.portion-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 0; padding: 0; }
+.portion-list li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+}
+.portion-list b { font-weight: 500; }
+.portion-list span { font-family: var(--serif); font-size: 1.12rem; color: var(--accent); white-space: nowrap; }
+
+.flavor-grid {
+  list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 16px); margin: 0; padding: 0;
+}
+.flavor-grid li { padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.flavor-grid h3 { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 4px; }
+.flavor-grid p { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+.flavor-grid--mousse li { background: var(--bg-2); border-color: rgba(185, 112, 60, .2); }
+
+@media (max-width: 980px) {
+  .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .flavor-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- мобильное меню ---------- */
+
+.bar-right { display: flex; align-items: center; gap: 16px; }
+.burger {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 44px; height: 44px; padding: 0 10px; border: 0; background: none; cursor: pointer;
+}
+.burger span { display: block; height: 1.5px; background: var(--ink); border-radius: 2px; transition: transform .2s ease, opacity .2s ease; }
+.burger.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.burger.is-open span:nth-child(2) { opacity: 0; }
+.burger.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.drawer { position: fixed; inset: 0; z-index: 200; }
+.drawer[hidden] { display: none; }
+.drawer::before { content: ""; position: absolute; inset: 0; background: rgba(42, 31, 24, .45); }
+.drawer-panel {
+  position: absolute; inset: 0 auto 0 0; width: min(360px, 86vw);
+  background: var(--bg); display: flex; flex-direction: column;
+  padding: 18px 22px 26px; overflow-y: auto;
+  box-shadow: 24px 0 60px -30px rgba(42, 31, 24, .6);
+  animation: drawer-in .25s ease;
+}
+@keyframes drawer-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+.drawer-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.drawer-title { font-family: var(--serif); font-size: 1.5rem; }
+.drawer-close { border: 0; background: none; font-size: 1.9rem; line-height: 1; cursor: pointer; color: var(--muted); }
+.drawer-nav { display: flex; flex-direction: column; }
+.drawer-nav a {
+  padding: 15px 0; border-bottom: 1px solid var(--line);
+  color: var(--ink); text-decoration: none; font-size: 1.02rem; letter-spacing: .02em;
+}
+.drawer-nav a:active { color: var(--accent); }
+.drawer-foot { margin-top: auto; padding-top: 24px; }
+.drawer-phone { display: block; font-family: var(--serif); font-size: 1.4rem; color: var(--ink); text-decoration: none; margin-bottom: 10px; }
+.drawer-links { display: flex; gap: 16px; margin-bottom: 14px; }
+.drawer-links a { color: var(--accent); text-decoration: none; font-size: .9rem; border-bottom: 1px solid rgba(185, 112, 60, .4); }
+.drawer-note { font-size: .78rem; color: var(--muted); line-height: 1.5; margin: 0; }
+
+@media (max-width: 900px) {
+  .tabs-wrap { display: none; }
+  .burger { display: flex; }
+  body.is-drawer { overflow: hidden; }
+}
+
 /* ---------- визитная карточка ---------- */
 
 .signature {
