@@ -383,7 +383,7 @@
         head.setAttribute("aria-expanded", openAll ? "true" : "false");
       });
       flavorToggle.setAttribute("aria-expanded", openAll ? "true" : "false");
-      flavorToggle.textContent = openAll ? "Свернуть все" : "Раскрыть все";
+      flavorToggle.textContent = openAll ? "Свернуть все вкусы" : "Раскрыть все вкусы";
     });
   }
 
