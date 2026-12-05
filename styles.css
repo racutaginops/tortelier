@@ -1,4 +1,4 @@
-﻿/* Honey Cake Studio — нюдовая палитра, вкладки */
+/* Honey Cake Studio — нюдовая палитра, вкладки */
 
 @font-face {
   font-family: "Cormorant Garamond";
@@ -156,10 +156,10 @@ p { margin: 0 0 1em; }
 
 .hero-sticker {
   position: absolute; top: -14px; right: -8px;
-  width: 82px; height: 82px; border-radius: 50%;
+  width: 104px; height: 104px; border-radius: 50%;
   display: grid; place-items: center; text-align: center;
   background: var(--accent); color: #fff8ee;
-  font-size: .62rem; line-height: 1.25; letter-spacing: .06em; text-transform: uppercase;
+  font-size: .54rem; line-height: 1.45; letter-spacing: .05em; text-transform: uppercase;
   transform: rotate(8deg);
 }
 
