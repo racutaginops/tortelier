@@ -319,46 +319,46 @@
     });
   }
 
-  // ---------- маски в форме заказа ----------
-  if (form) {
-    var phoneInput = form.querySelector('input[name="phone"]');
-    var dateInput = form.querySelector('input[name="date"]');
+  // ---------- маски для полей ----------
+  function maskPhone(value) {
+    var d = value.replace(/\D/g, "");
+    if (d.charAt(0) === "8") d = "7" + d.slice(1);
+    if (d.charAt(0) !== "7") d = "7" + d;
+    d = d.slice(0, 11);
+    var out = "+7";
+    if (d.length > 1) out += " (" + d.slice(1, 4);
+    if (d.length >= 5) out += ") " + d.slice(4, 7);
+    if (d.length >= 8) out += "-" + d.slice(7, 9);
+    if (d.length >= 10) out += "-" + d.slice(9, 11);
+    return out;
+  }
 
-    function maskPhone(value) {
-      var d = value.replace(/\D/g, "");
-      if (d.charAt(0) === "8") d = "7" + d.slice(1);
-      if (d.charAt(0) !== "7") d = "7" + d;
-      d = d.slice(0, 11);
-      var out = "+7";
-      if (d.length > 1) out += " (" + d.slice(1, 4);
-      if (d.length >= 5) out += ") " + d.slice(4, 7);
-      if (d.length >= 8) out += "-" + d.slice(7, 9);
-      if (d.length >= 10) out += "-" + d.slice(9, 11);
-      return out;
-    }
+  function attachMasks(scope) {
+    if (!scope) return;
+    var phone = scope.querySelector('input[name="phone"], input[name="cart-phone"]');
+    var date = scope.querySelector('input[name="date"], input[name="cart-date"]');
 
-    if (phoneInput) {
-      phoneInput.addEventListener("input", function () {
-        phoneInput.value = maskPhone(phoneInput.value);
-      });
-      phoneInput.addEventListener("focus", function () {
-        if (!phoneInput.value) phoneInput.value = "+7 (";
-      });
-      phoneInput.addEventListener("blur", function () {
-        if (phoneInput.value.replace(/\D/g, "").length <= 1) phoneInput.value = "";
+    if (phone) {
+      phone.addEventListener("input", function () { phone.value = maskPhone(phone.value); });
+      phone.addEventListener("focus", function () { if (!phone.value) phone.value = "+7 ("; });
+      phone.addEventListener("blur", function () {
+        if (phone.value.replace(/\D/g, "").length <= 1) phone.value = "";
       });
     }
 
-    if (dateInput) {
-      dateInput.addEventListener("input", function () {
-        var d = dateInput.value.replace(/\D/g, "").slice(0, 8);
+    if (date && date.type !== "date") {
+      date.addEventListener("input", function () {
+        var d = date.value.replace(/\D/g, "").slice(0, 8);
         var out = d.slice(0, 2);
         if (d.length >= 3) out += "." + d.slice(2, 4);
         if (d.length >= 5) out += "." + d.slice(4, 8);
-        dateInput.value = out;
+        date.value = out;
       });
     }
   }
+
+  attachMasks(form);
+  attachMasks(document.getElementById("cart"));
 
   // ---------- плитки вкусов: раскрытие по клику (для тача и клавиатуры) ----------
   document.querySelectorAll(".flavor-head").forEach(function (head) {
@@ -386,6 +386,166 @@
       flavorToggle.textContent = openAll ? "Свернуть все вкусы" : "Раскрыть все вкусы";
     });
   }
+
+  // ---------- тема ----------
+  var themeBtn = document.getElementById("theme-btn");
+  var root = document.documentElement;
+
+  function applyTheme(mode) {
+    if (mode === "dark") root.setAttribute("data-theme", "dark");
+    else root.removeAttribute("data-theme");
+    try { localStorage.setItem("tortelier-theme", mode); } catch (e) {}
+  }
+
+  (function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem("tortelier-theme"); } catch (e) {}
+    if (saved === "dark" || saved === "light") applyTheme(saved);
+    else if (window.matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
+  })();
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+  }
+
+  // ---------- корзина порционных десертов ----------
+  var cartDialog = document.getElementById("cart");
+  var cartList = document.getElementById("cart-list");
+  var cartSum = document.getElementById("cart-sum");
+  var cartFab = document.getElementById("cart-fab");
+  var cartFabSum = document.getElementById("cart-fab-sum");
+  var cartCount = document.getElementById("cart-count");
+  var cartItems = {};
+
+  function cartTotal() {
+    var sum = 0, count = 0;
+    Object.keys(cartItems).forEach(function (id, i) {
+      var q = cartItems[id];
+      sum += q.price * q.qty;
+      count += q.qty;
+    });
+    return { sum: sum, count: count };
+  }
+
+  function cartRender() {
+    if (!cartList) return;
+    cartList.innerHTML = "";
+    var ids = Object.keys(cartItems);
+    if (!ids.length) {
+      var li = document.createElement("li");
+      li.className = "cart-empty";
+      li.textContent = "Пока пусто — добавьте десерты кнопкой «В корзину».";
+      cartList.appendChild(li);
+    }
+    ids.forEach(function (id) {
+      var item = cartItems[id];
+      var li = document.createElement("li");
+      li.innerHTML =
+        '<span class="cart-name">' + item.name + "<small>" + item.price + " ₽ / шт</small></span>" +
+        '<span class="cart-qty">' +
+        '<button type="button" data-act="minus" data-id="' + id + '" aria-label="Убрать одну">−</button>' +
+        "<b>" + item.qty + "</b>" +
+        '<button type="button" data-act="plus" data-id="' + id + '" aria-label="Добавить одну">+</button>' +
+        "</span>";
+      cartList.appendChild(li);
+    });
+
+    var t = cartTotal();
+    if (cartSum) cartSum.textContent = t.sum.toLocaleString("ru-RU") + " ₽";
+    if (cartFabSum) cartFabSum.textContent = t.sum.toLocaleString("ru-RU") + " ₽";
+    if (cartCount) cartCount.textContent = String(t.count);
+    if (cartFab) cartFab.hidden = t.count === 0;
+  }
+
+  document.querySelectorAll(".portion-add").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var li = btn.closest("li");
+      var id = li.getAttribute("data-id");
+      var name = li.getAttribute("data-name");
+      var price = parseInt(li.getAttribute("data-price"), 10);
+      if (!cartItems[id]) cartItems[id] = { name: name, price: price, qty: 0 };
+      cartItems[id].qty += 1;
+      cartRender();
+      btn.textContent = "Добавлено";
+      setTimeout(function () { btn.textContent = "В корзину"; }, 1200);
+    });
+  });
+
+  if (cartList) {
+    cartList.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      var id = b.getAttribute("data-id");
+      if (!cartItems[id]) return;
+      if (b.getAttribute("data-act") === "plus") cartItems[id].qty += 1;
+      else {
+        cartItems[id].qty -= 1;
+        if (cartItems[id].qty <= 0) delete cartItems[id];
+      }
+      cartRender();
+    });
+  }
+
+  if (cartFab && cartDialog) {
+    cartFab.addEventListener("click", function () {
+      cartRender();
+      if (typeof cartDialog.showModal === "function") cartDialog.showModal();
+      else cartDialog.setAttribute("open", "");
+    });
+    var cartClose = document.getElementById("cart-close");
+    if (cartClose) cartClose.addEventListener("click", function () { cartDialog.close(); });
+    cartDialog.addEventListener("click", function (e) {
+      if (e.target === cartDialog) cartDialog.close();
+    });
+
+    var cartClear = document.getElementById("cart-clear");
+    if (cartClear) cartClear.addEventListener("click", function () {
+      cartItems = {};
+      cartRender();
+    });
+
+    var cartSend = document.getElementById("cart-send");
+    if (cartSend) cartSend.addEventListener("click", function () {
+      var t = cartTotal();
+      if (t.count < 6) {
+        alert("Минимальный заказ порционных десертов — 6 штук. Сейчас в корзине " + t.count + ".");
+        return;
+      }
+      var name = cartDialog.querySelector('[name="cart-name"]');
+      var phone = cartDialog.querySelector('[name="cart-phone"]');
+      var date = cartDialog.querySelector('[name="cart-date"]');
+      var comment = cartDialog.querySelector('[name="cart-comment"]');
+
+      if (phone) {
+        phone.setCustomValidity("");
+        if (phone.value.replace(/\D/g, "").length !== 11) phone.setCustomValidity("Введите номер полностью: +7 и 10 цифр");
+      }
+      if (name && !name.value.trim()) name.setCustomValidity("Как к вам обращаться?");
+      else if (name) name.setCustomValidity("");
+
+      if (name && !name.reportValidity()) return;
+      if (phone && !phone.reportValidity()) return;
+
+      var lines = ["Здравствуйте! Хочу заказать порционные десерты:", ""];
+      Object.keys(cartItems).forEach(function (id) {
+        var i = cartItems[id];
+        lines.push("• " + i.name + " — " + i.qty + " шт × " + i.price + " ₽");
+      });
+      lines.push("");
+      lines.push("Итого: " + t.count + " шт, " + t.sum.toLocaleString("ru-RU") + " ₽");
+      lines.push("Имя: " + (name ? name.value.trim() : ""));
+      lines.push("Телефон: " + (phone ? phone.value.trim() : ""));
+      if (date && date.value.trim()) lines.push("Дата: " + date.value.trim());
+      if (comment && comment.value.trim()) lines.push("Комментарий: " + comment.value.trim());
+
+      window.open("https://wa.me/79265560883?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+      cartDialog.close();
+    });
+  }
+
+  cartRender();
 
 })();
 
