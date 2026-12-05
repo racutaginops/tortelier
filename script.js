@@ -79,4 +79,86 @@
       });
     });
   });
+  // ---------- форма заказа ----------
+  var dialog = document.getElementById("order");
+  var form = document.getElementById("order-form");
+  var titleEl = document.getElementById("order-title");
+  var priceEl = document.getElementById("order-price");
+  var closeBtn = document.getElementById("order-close");
+  var copyBtn = document.getElementById("order-copy");
+  var current = { title: "", price: "" };
+
+  function buildMessage() {
+    var data = new FormData(form);
+    var lines = [
+      "Здравствуйте! Хочу заказать: " + current.title + " (" + current.price + ")",
+      "",
+      "Имя: " + (data.get("name") || "").trim(),
+      "Телефон: " + (data.get("phone") || "").trim(),
+    ];
+    var date = (data.get("date") || "").trim();
+    var comment = (data.get("comment") || "").trim();
+    if (date) lines.push("Дата: " + date);
+    if (comment) lines.push("Комментарий: " + comment);
+    return lines.join("\n");
+  }
+
+  function openOrder(title, price) {
+    if (!dialog) return;
+    current = { title: title, price: price };
+    titleEl.textContent = title;
+    priceEl.textContent = price;
+    form.reset();
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    var first = form.querySelector("input");
+    if (first) setTimeout(function () { first.focus(); }, 60);
+  }
+
+  document.querySelectorAll(".item").forEach(function (item) {
+    var open = function () {
+      openOrder(item.getAttribute("data-title") || "Торт", item.getAttribute("data-price") || "");
+    };
+    item.addEventListener("click", open);
+    item.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+  });
+
+  if (dialog) {
+    if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var text = buildMessage();
+      window.open("https://wa.me/79265560883?text=" + encodeURIComponent(text), "_blank", "noopener");
+      dialog.close();
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        if (!form.reportValidity()) return;
+        var text = buildMessage();
+        var done = function () {
+          copyBtn.textContent = "Скопировано";
+          setTimeout(function () { copyBtn.textContent = "Скопировать заказ"; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    }
+  }
 })();
