@@ -284,7 +284,20 @@ p { margin: 0 0 1em; }
   list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(10px, 1.4vw, 18px); margin: 0; padding: 0;
 }
-.fresh-grid li { position: relative; display: flex; flex-direction: column; }
+.fresh-grid li { position: relative; display: flex; flex-direction: column; transition: transform .3s ease; }
+.fresh-grid li[data-order-title] { cursor: pointer; }
+.fresh-grid li[data-order-title]:hover { transform: translateY(-4px); }
+.fresh-grid li[data-order-title]:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 12px; }
+.fresh-grid .ph { position: relative; display: block; }
+.fresh-grid .ph::after {
+  content: "Заказать"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.96);
+  background: rgba(42, 31, 24, .86); color: #fff8ee;
+  font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+  padding: 9px 16px; border-radius: 999px; white-space: nowrap;
+  opacity: 0; transition: opacity .2s ease, transform .2s ease; pointer-events: none;
+}
+.fresh-grid li:hover .ph::after,
+.fresh-grid li:focus-visible .ph::after { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .fresh-grid img {
   width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: block;
   border-radius: 10px; background: var(--bg-3);
