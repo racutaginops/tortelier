@@ -128,7 +128,8 @@ p { margin: 0 0 1em; }
 
 .hero-art { position: relative; justify-self: end; width: min(360px, 100%); padding-bottom: 26px; }
 
-.hero-photo { margin: 0; }
+.hero-photo { margin: 0; cursor: pointer; border-radius: 6px; }
+.hero-photo:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
 .hero-video {
   width: 100%; height: auto; display: block; border-radius: 6px;
   background: var(--bg-2); aspect-ratio: 9 / 16; object-fit: cover;
@@ -240,6 +241,23 @@ p { margin: 0 0 1em; }
 .cta-band h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin-bottom: 6px; color: #fff8ee; }
 .cta-band p { margin: 0; color: rgba(248, 241, 231, .7); font-size: .92rem; }
 .cta-actions { display: flex; gap: 22px; flex-wrap: wrap; }
+
+/* ---------- визитная карточка ---------- */
+
+.signature {
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4.5vw, 60px); align-items: center;
+  padding: clamp(30px, 4.4vw, 54px) 0 clamp(28px, 4vw, 46px);
+  border-top: 1px solid var(--line);
+}
+.signature-photo { margin: 0; }
+.signature-photo img {
+  width: 100%; height: auto; border-radius: 10px;
+  box-shadow: 0 30px 60px -42px rgba(42, 31, 24, .7);
+}
+.signature-text h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); margin-bottom: 12px; }
+.signature-lede { color: var(--muted); font-size: clamp(.98rem, 1.25vw, 1.06rem); max-width: 52ch; margin-bottom: 0; }
+.signature .hero-links { margin-top: 22px; }
 
 /* ---------- о студии ---------- */
 

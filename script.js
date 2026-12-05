@@ -125,6 +125,17 @@
     });
   });
 
+  // крупное фото/видео в обложке тоже ведёт в заказ
+  document.querySelectorAll("[data-order-title]").forEach(function (el) {
+    var open = function () {
+      openOrder(el.getAttribute("data-order-title") || "Торт", el.getAttribute("data-order-price") || "");
+    };
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+  });
+
   if (dialog) {
     if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
     dialog.addEventListener("click", function (e) {
