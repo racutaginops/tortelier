@@ -58,6 +58,13 @@
   })[0];
   if (initial && initial.getAttribute("aria-selected") !== "true") activate(initial, false);
 
+  // видео в первом экране: уважаем настройку «меньше движения»
+  var heroVideo = document.querySelector(".hero-video");
+  if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.pause();
+  }
+
   // фильтр витрины по категориям
   var filters = Array.prototype.slice.call(document.querySelectorAll(".filter"));
   var items = Array.prototype.slice.call(document.querySelectorAll(".item"));
