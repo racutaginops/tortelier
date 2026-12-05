@@ -177,15 +177,42 @@
   var prefersLess = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var progress = document.getElementById("progress");
   var floatCta = document.getElementById("float-cta");
+  var stampRing = document.getElementById("stamp-ring");
+  var signPhoto = document.querySelector(".signature-photo img");
+  var ticking = false;
 
-  function onScroll() {
+  function paintScroll() {
     var max = docEl.scrollHeight - window.innerHeight;
     var y = window.scrollY || docEl.scrollTop;
+
     if (progress) progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
     if (floatCta) floatCta.classList.toggle("is-shown", y > 500);
+    if (stampRing) stampRing.setAttribute("transform", "rotate(" + (y * 0.12) + " 100 100)");
+
+    if (!prefersLess) {
+      // лёгкий параллакс: видео уезжает медленнее страницы
+      if (heroVideo && y < 900) {
+        heroVideo.style.transform = "translate3d(0," + Math.min(y * 0.06, 44) + "px,0)";
+      }
+      if (signPhoto) {
+        var rect = signPhoto.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          var shift = (rect.top - window.innerHeight / 2) * -0.045;
+          signPhoto.style.transform = "translate3d(0," + Math.max(Math.min(shift, 22), -22) + "px,0)";
+        }
+      }
+    }
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(paintScroll);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  window.addEventListener("resize", onScroll);
+  paintScroll();
 
   if (floatCta) {
     floatCta.addEventListener("click", function () {

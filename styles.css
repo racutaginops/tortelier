@@ -1,4 +1,4 @@
-/* Honey Cake Studio — нюдовая палитра, вкладки */
+﻿/* Honey Cake Studio — нюдовая палитра, вкладки */
 
 @font-face {
   font-family: "Cormorant Garamond";
@@ -426,6 +426,30 @@ p { margin: 0 0 1em; }
 .order-copy:hover { border-color: var(--accent-soft); color: var(--ink); }
 .order-note { font-size: .76rem; color: var(--muted); margin: 0; }
 
+/* ---------- печать в углу ---------- */
+
+.stamp {
+  display: none; position: fixed; left: clamp(16px, 2.4vw, 30px); bottom: clamp(16px, 2.4vw, 30px);
+  width: clamp(96px, 8.5vw, 132px); z-index: 70; color: var(--accent);
+  background: var(--bg); border-radius: 50%;
+  box-shadow: 0 14px 30px -20px rgba(42, 31, 24, .55);
+  opacity: .92; pointer-events: none;
+}
+.stamp svg { width: 100%; height: auto; display: block; }
+@media (min-width: 1200px) { .stamp { display: block; } }
+@media (prefers-reduced-motion: reduce) { .stamp { display: none; } }
+
+/* ---------- параллакс ---------- */
+
+.hero-video, .signature-photo img { will-change: transform; }
+
+/* ---------- отзыв карточек ---------- */
+
+.item { transition: transform .3s ease; }
+.item:hover { transform: translateY(-5px); }
+.item-photo img { transition: transform .7s ease; }
+.item:hover .item-photo img { transform: scale(1.04); }
+
 /* ---------- прогресс прокрутки ---------- */
 
 .progress {
@@ -504,4 +528,6 @@ html.reveal-ready .reveal-item.is-in { opacity: 1; transform: none; }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .cta-band { flex-direction: column; align-items: flex-start; }
 }
+
+
 
