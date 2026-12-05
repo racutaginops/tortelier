@@ -226,7 +226,7 @@ p { margin: 0 0 1em; }
 .item:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
 .item[hidden] { display: none; }
 .item-photo {
-  margin: 0; aspect-ratio: 5 / 6; overflow: hidden; position: relative;
+  margin: 0; aspect-ratio: 1 / 1; overflow: hidden; position: relative;
   border-radius: 8px; background: var(--bg-2);
 }
 .item-cta {
@@ -429,14 +429,14 @@ p { margin: 0 0 1em; }
 /* ---------- печать в углу ---------- */
 
 .stamp {
-  display: none; position: fixed; left: clamp(16px, 2.4vw, 30px); bottom: clamp(16px, 2.4vw, 30px);
-  width: clamp(96px, 8.5vw, 132px); z-index: 70; color: var(--accent);
+  display: none; position: fixed; left: 12px; bottom: 12px;
+  width: clamp(78px, 6.4vw, 104px); z-index: 70; color: var(--accent);
   background: var(--bg); border-radius: 50%;
   box-shadow: 0 14px 30px -20px rgba(42, 31, 24, .55);
   opacity: .92; pointer-events: none;
 }
 .stamp svg { width: 100%; height: auto; display: block; }
-@media (min-width: 1200px) { .stamp { display: block; } }
+@media (min-width: 1440px) { .stamp { display: block; } }
 @media (prefers-reduced-motion: reduce) { .stamp { display: none; } }
 
 /* ---------- параллакс ---------- */
@@ -528,6 +528,8 @@ html.reveal-ready .reveal-item.is-in { opacity: 1; transform: none; }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .cta-band { flex-direction: column; align-items: flex-start; }
 }
+
+
 
 
 
