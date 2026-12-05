@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://racutaginops.github.io/tortelier/sitemap.xml
