@@ -57,4 +57,19 @@
     return t.getAttribute("data-panel") === "panel-" + fromHash;
   })[0];
   if (initial && initial.getAttribute("aria-selected") !== "true") activate(initial, false);
+
+  // фильтр витрины по категориям
+  var filters = Array.prototype.slice.call(document.querySelectorAll(".filter"));
+  var items = Array.prototype.slice.call(document.querySelectorAll(".item"));
+
+  filters.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filters.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      var cat = btn.getAttribute("data-filter");
+      items.forEach(function (it) {
+        if (cat === "all" || it.getAttribute("data-cat") === cat) it.removeAttribute("hidden");
+        else it.setAttribute("hidden", "");
+      });
+    });
+  });
 })();
