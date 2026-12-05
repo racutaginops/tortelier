@@ -692,6 +692,10 @@ p { margin: 0 0 1em; }
 .field input:focus, .field textarea:focus {
   outline: 2px solid var(--accent-soft); outline-offset: 1px; border-color: transparent;
 }
+.field input::placeholder, .field textarea::placeholder {
+  color: rgba(109, 86, 71, .42); opacity: 1;
+}
+.field input:not(:placeholder-shown):invalid { border-color: rgba(180, 60, 40, .45); }
 
 .order-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
 .order-send, .order-copy {

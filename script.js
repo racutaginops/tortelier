@@ -144,6 +144,36 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+
+      var phoneField = form.querySelector('input[name="phone"]');
+      var dateField = form.querySelector('input[name="date"]');
+
+      if (phoneField) {
+        phoneField.setCustomValidity("");
+        if (phoneField.value.replace(/\D/g, "").length !== 11) {
+          phoneField.setCustomValidity("Введите номер полностью: +7 и 10 цифр");
+        }
+      }
+
+      if (dateField) {
+        dateField.setCustomValidity("");
+        var val = dateField.value.trim();
+        if (val) {
+          var m = val.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+          if (!m) {
+            dateField.setCustomValidity("Дата в формате дд.мм.гггг");
+          } else {
+            var dd = +m[1], mm = +m[2], yy = +m[3];
+            var dt = new Date(yy, mm - 1, dd);
+            if (dt.getDate() !== dd || dt.getMonth() !== mm - 1 || dt.getFullYear() !== yy) {
+              dateField.setCustomValidity("Такой даты нет — проверьте день и месяц");
+            } else if (dt < new Date(new Date().toDateString())) {
+              dateField.setCustomValidity("Дата уже прошла — выберите будущую");
+            }
+          }
+        }
+      }
+
       if (!form.reportValidity()) return;
       var text = buildMessage();
       window.open("https://wa.me/79265560883?text=" + encodeURIComponent(text), "_blank", "noopener");
@@ -287,6 +317,47 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeDrawer();
     });
+  }
+
+  // ---------- маски в форме заказа ----------
+  if (form) {
+    var phoneInput = form.querySelector('input[name="phone"]');
+    var dateInput = form.querySelector('input[name="date"]');
+
+    function maskPhone(value) {
+      var d = value.replace(/\D/g, "");
+      if (d.charAt(0) === "8") d = "7" + d.slice(1);
+      if (d.charAt(0) !== "7") d = "7" + d;
+      d = d.slice(0, 11);
+      var out = "+7";
+      if (d.length > 1) out += " (" + d.slice(1, 4);
+      if (d.length >= 5) out += ") " + d.slice(4, 7);
+      if (d.length >= 8) out += "-" + d.slice(7, 9);
+      if (d.length >= 10) out += "-" + d.slice(9, 11);
+      return out;
+    }
+
+    if (phoneInput) {
+      phoneInput.addEventListener("input", function () {
+        phoneInput.value = maskPhone(phoneInput.value);
+      });
+      phoneInput.addEventListener("focus", function () {
+        if (!phoneInput.value) phoneInput.value = "+7 (";
+      });
+      phoneInput.addEventListener("blur", function () {
+        if (phoneInput.value.replace(/\D/g, "").length <= 1) phoneInput.value = "";
+      });
+    }
+
+    if (dateInput) {
+      dateInput.addEventListener("input", function () {
+        var d = dateInput.value.replace(/\D/g, "").slice(0, 8);
+        var out = d.slice(0, 2);
+        if (d.length >= 3) out += "." + d.slice(2, 4);
+        if (d.length >= 5) out += "." + d.slice(4, 8);
+        dateInput.value = out;
+      });
+    }
   }
 
   // ---------- плитки вкусов: раскрытие по клику (для тача и клавиатуры) ----------
