@@ -36,9 +36,28 @@
 
 html { scroll-behavior: smooth; }
 body {
-  margin: 0; background: var(--bg); color: var(--ink);
+  margin: 0; background-color: var(--bg); color: var(--ink);
   font-family: var(--sans); font-size: 16px; line-height: 1.65;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  background-image:
+    linear-gradient(to right, transparent 103px, rgba(185, 112, 60, .22) 103px, rgba(185, 112, 60, .22) 104px),
+    linear-gradient(to left, transparent 103px, rgba(185, 112, 60, .22) 103px, rgba(185, 112, 60, .22) 104px),
+    repeating-linear-gradient(45deg, transparent 0 17px, rgba(185, 112, 60, .06) 17px 18px),
+    repeating-linear-gradient(-45deg, transparent 0 17px, rgba(185, 112, 60, .06) 17px 18px);
+  background-size: 104px 100%, 104px 100%, 104px 72px, 104px 72px;
+  background-position: left top, right top, left top, right top;
+  background-repeat: no-repeat, no-repeat, repeat-y, repeat-y;
+}
+
+/* лёгкая зернистость бумаги поверх фона */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 1300px) {
+  body { background-image: none; }
 }
 
 img { display: block; max-width: 100%; }
@@ -244,6 +263,10 @@ p { margin: 0 0 1em; }
 .cta-band h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin-bottom: 6px; color: #fff8ee; }
 .cta-band p { margin: 0; color: rgba(248, 241, 231, .7); font-size: .92rem; }
 .cta-actions { display: flex; gap: 22px; flex-wrap: wrap; }
+
+/* ---------- декор ---------- */
+
+.flourish { display: flex; justify-content: center; color: var(--accent-soft); padding: clamp(6px, 1.4vw, 14px) 0 0; }
 
 /* ---------- визитная карточка ---------- */
 
@@ -483,3 +506,4 @@ html.reveal-ready .reveal-item.is-in { opacity: 1; transform: none; }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .cta-band { flex-direction: column; align-items: flex-start; }
 }
+
