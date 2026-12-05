@@ -240,8 +240,14 @@ p { margin: 0 0 1em; }
 .item:focus-visible .item-cta { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .item-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .item-info {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: 12px; margin-top: 12px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline; column-gap: 12px; row-gap: 2px; margin-top: 12px;
+}
+.item-info h3 { grid-column: 1; }
+.item-info .price { grid-column: 2; grid-row: 1; }
+.item-desc {
+  grid-column: 1 / -1; grid-row: 2;
+  font-size: .86rem; line-height: 1.45; color: var(--muted); margin: 2px 0 0;
 }
 .item-info h3 { font-size: clamp(1.08rem, 1.5vw, 1.34rem); line-height: 1.25; }
 .item-info .price { font-size: 1.16rem; }
