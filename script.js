@@ -177,7 +177,6 @@
   var prefersLess = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var progress = document.getElementById("progress");
   var floatCta = document.getElementById("float-cta");
-  var stampRing = document.getElementById("stamp-ring");
   var signPhoto = document.querySelector(".signature-photo img");
   var ticking = false;
 
@@ -187,7 +186,6 @@
 
     if (progress) progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
     if (floatCta) floatCta.classList.toggle("is-shown", y > 500);
-    if (stampRing) stampRing.setAttribute("transform", "rotate(" + (y * 0.12) + " 100 100)");
 
     if (!prefersLess) {
       // лёгкий параллакс: видео уезжает медленнее страницы
@@ -250,3 +248,4 @@
   }
 
 })();
+
