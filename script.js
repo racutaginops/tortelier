@@ -289,5 +289,15 @@
     });
   }
 
+  // ---------- плитки вкусов: раскрытие по клику (для тача и клавиатуры) ----------
+  document.querySelectorAll(".flavor-head").forEach(function (head) {
+    head.addEventListener("click", function () {
+      var tile = head.closest(".flavor");
+      if (!tile) return;
+      var open = tile.classList.toggle("is-open");
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
 })();
 
