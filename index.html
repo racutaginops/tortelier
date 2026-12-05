@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#fdf7ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a56b45'/%3E%3Cpath d='M16 6c3.2 4 6 7.4 6 10.6A6 6 0 0 1 10 16.6C10 13.4 12.8 10 16 6z' fill='%23f8e6c8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=202612052011">
+<link rel="stylesheet" href="styles.css?v=202612052028">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -303,6 +303,30 @@
         </div>
       </div>
     </section>
+    <section class="gal-band">
+      <div class="wrap gal-head">
+        <div>
+          <p class="kicker">Ещё работы</p>
+          <h2>Из последних заказов</h2>
+        </div>
+        <p class="gal-note">Листайте вбок — здесь только то, что делали недавно.</p>
+      </div>
+      <div class="gal-strip" tabindex="0" aria-label="Галерея работ">
+        <img src="img/gal/g01.webp" alt="Сет мини-десертов" width="700" height="525" loading="lazy">
+        <img src="img/gal/g02.webp" alt="Муссовые пирожные в коробке" width="700" height="933" loading="lazy">
+        <img src="img/gal/g03.webp" alt="Бенто-торт с печатью" width="700" height="933" loading="lazy">
+        <img src="img/gal/g04.webp" alt="Бенто-торт с бантом" width="700" height="933" loading="lazy">
+        <img src="img/gal/g05.webp" alt="Бенто-торт с красной лентой" width="700" height="933" loading="lazy">
+        <img src="img/gal/g06.webp" alt="Торт-сфера пудровый" width="700" height="933" loading="lazy">
+        <img src="img/gal/g07.webp" alt="Торт-сфера оранжевый" width="700" height="933" loading="lazy">
+        <img src="img/gal/g08.webp" alt="Муссовый торт с вишней" width="700" height="933" loading="lazy">
+        <img src="img/gal/g09.webp" alt="Муссовый торт «Мишка» голубой" width="700" height="933" loading="lazy">
+        <img src="img/gal/g10.webp" alt="Муссовый торт «Мишка» с сердцем" width="700" height="933" loading="lazy">
+        <img src="img/gal/g11.webp" alt="Двухъярусный торт с цветами" width="700" height="933" loading="lazy">
+        <img src="img/gal/g12.webp" alt="Двухъярусный торт с фотопечатью" width="700" height="933" loading="lazy">
+      </div>
+    </section>
+
   </section>
 
   <section class="panel" id="panel-vitrina" role="tabpanel" aria-labelledby="tab-vitrina" hidden>
@@ -843,7 +867,10 @@
         <li><b>Трайфлы</b><span>от 350 ₽ / шт</span></li>
       </ul>
 
-      <h3 class="block-title">Вкусы бисквитных тортов <span>наведите, чтобы увидеть состав</span></h3>
+      <div class="block-title-row">
+        <h3 class="block-title">Вкусы бисквитных тортов <span>наведите, чтобы увидеть состав</span></h3>
+        <button class="flavor-toggle" type="button" id="flavor-toggle" aria-expanded="false">Раскрыть все</button>
+      </div>
       <ul class="flavor-grid">
           <li class="flavor">
             <button class="flavor-head" type="button" aria-expanded="false">
@@ -1200,7 +1227,7 @@
 <button class="float-cta" id="float-cta" type="button" aria-label="Заказать торт">
   <span class="float-cta-dot"></span>Заказать торт
 </button>
-<script src="script.js?v=202612052011"></script>
+<script src="script.js?v=202612052028"></script>
 </body>
 </html>
 

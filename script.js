@@ -299,5 +299,22 @@
     });
   });
 
+  // ---------- раскрыть / свернуть все вкусы ----------
+  var flavorToggle = document.getElementById("flavor-toggle");
+  if (flavorToggle) {
+    flavorToggle.addEventListener("click", function () {
+      var heads = Array.prototype.slice.call(document.querySelectorAll(".flavor-head"));
+      var openAll = flavorToggle.getAttribute("aria-expanded") !== "true";
+      heads.forEach(function (head) {
+        var tile = head.closest(".flavor");
+        if (!tile) return;
+        tile.classList.toggle("is-open", openAll);
+        head.setAttribute("aria-expanded", openAll ? "true" : "false");
+      });
+      flavorToggle.setAttribute("aria-expanded", openAll ? "true" : "false");
+      flavorToggle.textContent = openAll ? "Свернуть все" : "Раскрыть все";
+    });
+  }
+
 })();
 
