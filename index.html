@@ -59,7 +59,8 @@
 <nav class="tabs-wrap" aria-label="Разделы сайта">
   <div class="wrap">
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tab-vitrina" aria-controls="panel-vitrina" aria-selected="true" data-panel="panel-vitrina">Витрина</button>
+      <button class="tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-panel="panel-home">Главная</button>
+      <button class="tab" role="tab" id="tab-vitrina" aria-controls="panel-vitrina" aria-selected="false" data-panel="panel-vitrina" tabindex="-1">Витрина</button>
       <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" data-panel="panel-about" tabindex="-1">О студии</button>
       <button class="tab" role="tab" id="tab-delivery" aria-controls="panel-delivery" aria-selected="false" data-panel="panel-delivery" tabindex="-1">Доставка</button>
       <button class="tab" role="tab" id="tab-contacts" aria-controls="panel-contacts" aria-selected="false" data-panel="panel-contacts" tabindex="-1">Контакты</button>
@@ -69,7 +70,7 @@
 
 <main>
 
-  <section class="panel" id="panel-vitrina" role="tabpanel" aria-labelledby="tab-vitrina">
+  <section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
 
     <div class="wrap hero">
       <div class="hero-copy">
@@ -168,12 +169,15 @@
           Всё это одна студия и одни руки.
         </p>
         <div class="hero-links">
-          <a class="link-btn" href="#menu">Смотреть витрину</a>
+          <a class="link-btn" href="#vitrina" data-tab="panel-vitrina">Смотреть витрину</a>
           <a class="link-btn muted" href="https://wa.me/79265560883">Спросить про «Прагу»</a>
         </div>
       </div>
     </div>
 
+  </section>
+
+  <section class="panel" id="panel-vitrina" role="tabpanel" aria-labelledby="tab-vitrina" hidden>
     <div class="wrap">
       <div class="menu-head">
         <div>
