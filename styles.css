@@ -51,8 +51,11 @@ h1, h2, h3 {
 }
 p { margin: 0 0 1em; }
 
-.wrap { width: min(1120px, calc(100% - 2 * var(--pad))); margin-inline: auto; }
+.wrap { width: min(1200px, calc(100% - 2 * var(--pad))); margin-inline: auto; }
 .wrap.narrow { width: min(820px, calc(100% - 2 * var(--pad))); }
+@media (min-width: 1600px) {
+  .wrap { width: min(1400px, calc(100% - 2 * var(--pad))); }
+}
 
 .kicker {
   font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
@@ -261,10 +264,30 @@ p { margin: 0 0 1em; }
 
 /* ---------- о студии ---------- */
 
-.about { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(26px, 5vw, 64px); align-items: start; }
+.panel-band { background: var(--bg-2); }
+
+.about { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(26px, 5vw, 64px); align-items: center; }
 .about-photo { margin: 0; }
-.about-photo img { width: 100%; height: auto; border-radius: 8px; }
+.about-photo img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 30px 60px -42px rgba(42, 31, 24, .6); }
 .about-photo figcaption { margin-top: 10px; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+.about-aside { display: none; }
+
+@media (min-width: 1600px) {
+  .about { grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, .45fr); gap: clamp(30px, 3.4vw, 54px); }
+  .about-aside {
+    display: block; align-self: center;
+    padding-left: 26px; border-left: 1px solid var(--line);
+  }
+  .aside-big { font-family: var(--serif); font-size: 1.9rem; line-height: 1.1; margin: 0 0 8px; }
+  .about-aside .dim { margin-bottom: 20px; font-size: .88rem; }
+}
+
+.about-quote {
+  font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  line-height: 1.35; color: var(--ink); margin: 26px 0 0;
+  padding-left: 18px; border-left: 2px solid var(--accent-soft);
+}
 
 .check { list-style: none; margin: 24px 0 0; padding: 0; }
 .check li { position: relative; padding-left: 26px; margin-bottom: 12px; color: var(--muted); }
