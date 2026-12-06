@@ -1,4 +1,4 @@
-﻿/* Honey Cake Studio — нюдовая палитра, вкладки */
+/* Honey Cake Studio — нюдовая палитра, вкладки */
 
 @font-face {
   font-family: "Cormorant Garamond";
@@ -281,7 +281,7 @@ p { margin: 0 0 1em; }
 .fresh-head h2 { margin: 0; font-size: clamp(2rem, 3.4vw, 3.1rem); line-height: 1.05; }
 .fresh-lede { color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.12rem); max-width: 70ch; margin: 0 0 clamp(16px, 2.2vw, 24px); }
 .fresh-grid {
-  list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(10px, 1.4vw, 18px); margin: 0; padding: 0;
 }
 .fresh-grid li { position: relative; display: flex; flex-direction: column; transition: transform .3s ease; }
@@ -920,5 +920,6 @@ html.reveal-ready .reveal-item.is-in { opacity: 1; transform: none; }
   .cart-fields { grid-template-columns: 1fr; }
   .portion-add { padding: 6px 10px; font-size: .66rem; }
 }
+
 
 
