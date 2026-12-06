@@ -475,6 +475,24 @@
     });
 
     var t = cartTotal();
+
+    var cartMin = document.getElementById("cart-min");
+    var cartSendBtn = document.getElementById("cart-send");
+    if (cartMin) {
+      if (t.count > 0 && t.count < 6) {
+        cartMin.hidden = false;
+        cartMin.textContent = "Минимальный заказ — 6 штук. Не хватает ещё " + (6 - t.count) + " шт.";
+      } else {
+        cartMin.hidden = true;
+        cartMin.textContent = "";
+      }
+    }
+    if (cartSendBtn) {
+      var blocked = t.count < 6;
+      cartSendBtn.classList.toggle("is-blocked", blocked);
+      cartSendBtn.setAttribute("aria-disabled", blocked ? "true" : "false");
+    }
+
     if (cartSum) cartSum.textContent = t.sum.toLocaleString("ru-RU") + " ₽";
     if (cartFabSum) cartFabSum.textContent = t.sum.toLocaleString("ru-RU") + " ₽";
     if (cartCount) cartCount.textContent = String(t.count);
@@ -598,7 +616,17 @@
     if (cartSend) cartSend.addEventListener("click", function () {
       var t = cartTotal();
       if (t.count < 6) {
-        alert("Минимальный заказ порционных десертов — 6 штук. Сейчас в корзине " + t.count + ".");
+        var errEl = document.getElementById("cart-min");
+        if (errEl) {
+          errEl.hidden = false;
+          errEl.textContent = t.count === 0
+            ? "Корзина пуста — выберите вкусы, минимум 6 штук."
+            : "Минимальный заказ — 6 штук. Не хватает ещё " + (6 - t.count) + " шт.";
+          errEl.classList.remove("is-pulse");
+          void errEl.offsetWidth;
+          errEl.classList.add("is-pulse");
+          errEl.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
         return;
       }
       var name = cartDialog.querySelector('[name="cart-name"]');

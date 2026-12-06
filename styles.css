@@ -1087,3 +1087,21 @@ summary:focus-visible {
 .portion-flavors ul li { display: block; }
 .portion-flavors .qty-stepper { margin-top: 8px; }
 
+
+
+/* ---------- минимум 6 штук ---------- */
+
+.cart-min {
+  margin: 10px 0 0; padding: 10px 14px;
+  font-size: .86rem; line-height: 1.4;
+  color: #b4462f; background: rgba(180, 70, 47, .1);
+  border: 1px solid rgba(180, 70, 47, .3); border-radius: 10px;
+}
+[data-theme="dark"] .cart-min { color: #ff9d80; background: rgba(255, 130, 100, .12); border-color: rgba(255, 130, 100, .32); }
+.cart-min.is-pulse { animation: cartMinPulse .5s ease 2; }
+@keyframes cartMinPulse {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.order-send.is-blocked { opacity: .45; cursor: not-allowed; }
