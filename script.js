@@ -176,6 +176,16 @@
         }
       }
 
+      var consent = form.querySelector('[name="consent"]');
+      if (consent) {
+        consent.setCustomValidity("");
+        if (!consent.checked) {
+          consent.setCustomValidity("Отметьте согласие на обработку данных");
+          consent.reportValidity();
+          return;
+        }
+      }
+
       if (!form.reportValidity()) return;
       var text = buildMessage();
       window.open("https://wa.me/79265560883?text=" + encodeURIComponent(text), "_blank", "noopener");
@@ -420,6 +430,16 @@
   var cartFabSum = document.getElementById("cart-fab-sum");
   var cartCount = document.getElementById("cart-count");
   var cartItems = {};
+  var CART_KEY = "tortelie-cart";
+
+  try {
+    var savedCart = JSON.parse(localStorage.getItem(CART_KEY) || "{}");
+    if (savedCart && typeof savedCart === "object") cartItems = savedCart;
+  } catch (e) { cartItems = {}; }
+
+  function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cartItems)); } catch (e) {}
+  }
 
   function cartTotal() {
     var sum = 0, count = 0;
@@ -469,6 +489,7 @@
       var price = parseInt(li.getAttribute("data-price"), 10);
       if (!cartItems[id]) cartItems[id] = { name: name, price: price, qty: 0 };
       cartItems[id].qty += 1;
+      saveCart();
       cartRender();
       btn.textContent = "Добавлено";
       setTimeout(function () { btn.textContent = "В корзину"; }, 1200);
@@ -486,6 +507,7 @@
         cartItems[id].qty -= 1;
         if (cartItems[id].qty <= 0) delete cartItems[id];
       }
+      saveCart();
       cartRender();
     });
   }
@@ -505,6 +527,7 @@
     var cartClear = document.getElementById("cart-clear");
     if (cartClear) cartClear.addEventListener("click", function () {
       cartItems = {};
+      saveCart();
       cartRender();
     });
 
@@ -527,8 +550,38 @@
       if (name && !name.value.trim()) name.setCustomValidity("Как к вам обращаться?");
       else if (name) name.setCustomValidity("");
 
+      if (date) {
+        date.setCustomValidity("");
+        var dval = date.value.trim();
+        if (dval) {
+          var dm = dval.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+          if (!dm) {
+            date.setCustomValidity("Дата в формате дд.мм.гггг");
+          } else {
+            var dd = +dm[1], mm = +dm[2], yy = +dm[3];
+            var dt = new Date(yy, mm - 1, dd);
+            if (dt.getDate() !== dd || dt.getMonth() !== mm - 1 || dt.getFullYear() !== yy) {
+              date.setCustomValidity("Такой даты нет — проверьте день и месяц");
+            } else if (dt < new Date(new Date().toDateString())) {
+              date.setCustomValidity("Дата уже прошла — выберите будущую");
+            }
+          }
+        }
+      }
+
+      var consentCart = cartDialog.querySelector('[name="consent-cart"]');
+      if (consentCart) {
+        consentCart.setCustomValidity("");
+        if (!consentCart.checked) {
+          consentCart.setCustomValidity("Отметьте согласие на обработку данных");
+          consentCart.reportValidity();
+          return;
+        }
+      }
+
       if (name && !name.reportValidity()) return;
       if (phone && !phone.reportValidity()) return;
+      if (date && !date.reportValidity()) return;
 
       var lines = ["Здравствуйте! Хочу заказать порционные десерты:", ""];
       Object.keys(cartItems).forEach(function (id) {
