@@ -160,7 +160,9 @@
       if (dateField) {
         dateField.setCustomValidity("");
         var val = dateField.value.trim();
-        if (val) {
+        if (!val) {
+          dateField.setCustomValidity("Укажите дату — от неё зависит срок изготовления");
+        } else {
           var m = val.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
           if (!m) {
             dateField.setCustomValidity("Дата в формате дд.мм.гггг");
@@ -644,7 +646,9 @@
       if (date) {
         date.setCustomValidity("");
         var dval = date.value.trim();
-        if (dval) {
+        if (!dval) {
+          date.setCustomValidity("Укажите дату — от неё зависит срок изготовления");
+        } else {
           var dm = dval.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
           if (!dm) {
             date.setCustomValidity("Дата в формате дд.мм.гггг");
