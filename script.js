@@ -74,7 +74,8 @@
       filters.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
       var cat = btn.getAttribute("data-filter");
       items.forEach(function (it) {
-        if (cat === "all" || it.getAttribute("data-cat") === cat) it.removeAttribute("hidden");
+        var cats = (it.getAttribute("data-cat") || "").split(/\s+/);
+        if (cat === "all" || cats.indexOf(cat) !== -1) it.removeAttribute("hidden");
         else it.setAttribute("hidden", "");
       });
     });
