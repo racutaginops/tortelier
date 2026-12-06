@@ -873,7 +873,7 @@ html.reveal-ready .reveal-item.is-in { opacity: 1; transform: none; }
 
 /* ---------- корзина ---------- */
 
-.portion-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.portion-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
 .portion-info { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .portion-add {
   font: inherit; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
@@ -934,3 +934,22 @@ html.reveal-ready .reveal-item.is-in { opacity: 1; transform: none; }
 .terms b { display: block; font-size: .98rem; margin-bottom: 4px; }
 .terms span { font-size: .88rem; line-height: 1.5; color: var(--muted); }
 @media (max-width: 700px) { .terms { grid-template-columns: 1fr; } }
+
+/* ---------- пищевая ценность ---------- */
+
+.flavor-kcal {
+  margin: 8px 0 0; padding-top: 10px;
+  border-top: 1px dashed rgba(185, 112, 60, .22);
+  font-size: .84rem; letter-spacing: .01em; color: var(--accent);
+}
+.portion-kcal {
+  flex: 0 0 100%; display: block; font-style: normal;
+  font-size: .78rem; color: var(--muted); margin-top: 6px;
+  order: 3;
+}
+.kcal-note {
+  font-size: .8rem; color: var(--muted);
+  margin: -4px 0 clamp(14px, 2vw, 20px);
+  max-width: 62ch;
+}
+
