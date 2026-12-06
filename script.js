@@ -479,42 +479,85 @@
     if (cartFabSum) cartFabSum.textContent = t.sum.toLocaleString("ru-RU") + " ₽";
     if (cartCount) cartCount.textContent = String(t.count);
     if (cartFab) cartFab.hidden = t.count === 0;
+    syncControls();
+  }
+
+  function flavorSlug(s) {
+    return s.toLowerCase().replace(/[^a-zа-яё0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  function ctlId(btn) {
+    var card = btn.closest(".portion-card");
+    if (!card) return null;
+    var base = card.getAttribute("data-id");
+    var flavor = btn.getAttribute("data-flavor");
+    return flavor ? base + ":" + flavorSlug(flavor) : base;
+  }
+
+  function syncControls() {
+    var buttons = document.querySelectorAll(".portion-card .portion-add, .portion-card .flavor-add");
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var id = ctlId(btn);
+      if (!id) return;
+      var qty = cartItems[id] ? cartItems[id].qty : 0;
+      var host = btn.parentNode;
+      var stepper = host.querySelector('.qty-stepper[data-for="' + id + '"]');
+
+      if (qty > 0) {
+        btn.hidden = true;
+        btn.classList.remove("is-added");
+        btn.textContent = btn.getAttribute("data-flavor") ? "+ В корзину" : "В корзину";
+        if (!stepper) {
+          stepper = document.createElement("span");
+          stepper.className = "qty-stepper";
+          stepper.setAttribute("data-for", id);
+          host.insertBefore(stepper, btn);
+        }
+        stepper.innerHTML =
+          '<button type="button" data-act="minus" data-id="' + id + '" aria-label="Убрать одну">−</button>' +
+          "<b>" + qty + "</b>" +
+          '<button type="button" data-act="plus" data-id="' + id + '" aria-label="Добавить одну">+</button>';
+      } else {
+        btn.hidden = false;
+        if (stepper) stepper.remove();
+      }
+    });
   }
 
   document.addEventListener("click", function (e) {
+    var stepBtn = e.target.closest(".qty-stepper button");
+    if (stepBtn) {
+      var sid = stepBtn.getAttribute("data-id");
+      if (!cartItems[sid]) return;
+      if (stepBtn.getAttribute("data-act") === "plus") cartItems[sid].qty += 1;
+      else {
+        cartItems[sid].qty -= 1;
+        if (cartItems[sid].qty <= 0) delete cartItems[sid];
+      }
+      saveCart();
+      cartRender();
+      return;
+    }
+
     var btn = e.target.closest(".portion-add, .flavor-add");
     if (!btn) return;
 
     var card = btn.closest(".portion-card");
     if (!card) return;
 
-    var baseId = card.getAttribute("data-id");
+    var id = ctlId(btn);
     var cardName = card.getAttribute("data-name");
     var price = parseInt(card.getAttribute("data-price"), 10);
     var flavor = btn.getAttribute("data-flavor");
-
-    var id = baseId;
-    var name = cardName;
-
-    if (flavor) {
-      var slug = flavor.toLowerCase().replace(/[^a-zа-яё0-9]+/g, "-").replace(/^-|-$/g, "");
-      id = baseId + ":" + slug;
-      name = cardName + " · " + flavor;
-    }
+    var name = flavor ? cardName + " · " + flavor : cardName;
 
     if (!cartItems[id]) cartItems[id] = { name: name, price: price, qty: 0 };
     cartItems[id].qty += 1;
     saveCart();
     cartRender();
-
-    var was = btn.textContent;
-    btn.textContent = "Добавлено";
-    btn.classList.add("is-added");
-    setTimeout(function () {
-      btn.textContent = was;
-      btn.classList.remove("is-added");
-    }, 1200);
   });
+
+  syncControls();
 
   if (cartList) {
     cartList.addEventListener("click", function (e) {
