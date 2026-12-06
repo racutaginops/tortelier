@@ -144,7 +144,7 @@ p { margin: 0 0 1em; }
 
 .hero-photo { margin: 0; cursor: pointer; border-radius: 6px; }
 .hero-photo:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
-.hero-video {
+.hero-img, .hero-video {
   width: 100%; height: auto; display: block; border-radius: 6px;
   background: var(--bg-2); aspect-ratio: 9 / 16; object-fit: cover;
   box-shadow: 0 30px 60px -40px rgba(43, 33, 27, .55);
@@ -724,7 +724,8 @@ p { margin: 0 0 1em; }
 
 /* ---------- параллакс ---------- */
 
-.hero-video, .signature-photo img { will-change: transform; }
+.hero-img, .hero-img, .hero-video, .signature-photo img { will-change: transform; }
+.hero-img { aspect-ratio: 2 / 3; }
 
 /* ---------- отзыв карточек ---------- */
 
@@ -919,4 +920,5 @@ html.reveal-ready .reveal-item.is-in { opacity: 1; transform: none; }
   .cart-fields { grid-template-columns: 1fr; }
   .portion-add { padding: 6px 10px; font-size: .66rem; }
 }
+
 
