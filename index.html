@@ -30,7 +30,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261206175143">
+<link rel="stylesheet" href="styles.css?v=20261206175348">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1257,7 +1257,7 @@
       <p class="lede">Ответим в мессенджере быстрее, чем по телефону. Если звоните — лучше в рабочие часы.</p>
       <ul class="contacts">
         <li><span>Адрес</span><b>Москва, ул. Островитянова, 9, корп. 4</b></li>
-        <li><span>Телефон</span><a href="tel:+79265560883">+7 926 556-08-83</a></li>
+        <li><span>Телефон <i class="req" aria-hidden="true">*</i></span><a href="tel:+79265560883">+7 926 556-08-83</a></li>
         <li><span>Часы</span><b>Пн–пт 10:00–17:00, сб–вс 10:00–15:00</b></li>
         <li><span>Каталог</span><a href="https://vk.ru/market-129568908">vk.ru/market-129568908</a></li>
       </ul>
@@ -1285,19 +1285,19 @@
     <p class="order-price" id="order-price"></p>
 
     <label class="field">
-      <span>Имя</span>
+      <span>Имя <i class="req" aria-hidden="true">*</i></span>
       <input name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
     </label>
     <label class="field">
-      <span>Телефон</span>
+      <span>Телефон <i class="req" aria-hidden="true">*</i></span>
       <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="18" required>
     </label>
     <label class="field">
-      <span>На какую дату</span>
-      <input name="date" type="text" inputmode="numeric" autocomplete="off" placeholder="дд.мм.гггг" maxlength="10">
+      <span>На какую дату <i class="req" aria-hidden="true">*</i></span>
+      <input name="date" type="text" inputmode="numeric" autocomplete="off" placeholder="дд.мм.гггг" maxlength="10" required>
     </label>
     <label class="field">
-      <span>Комментарий</span>
+      <span>Комментарий <em class="opt">по желанию</em></span>
       <textarea name="comment" rows="3" placeholder="Повод, вес, вкус, надпись"></textarea>
     </label>
 
@@ -1397,10 +1397,10 @@
     </div>
 
     <div class="cart-fields">
-      <label class="field"><span>Имя</span><input name="cart-name" autocomplete="name" placeholder="Как к вам обращаться" required></label>
-      <label class="field"><span>Телефон</span><input name="cart-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="18" required></label>
-      <label class="field"><span>На какую дату</span><input name="cart-date" type="text" inputmode="numeric" autocomplete="off" placeholder="дд.мм.гггг" maxlength="10"></label>
-      <label class="field"><span>Комментарий</span><textarea name="cart-comment" rows="2" placeholder="Вкусы, надписи, пожелания"></textarea></label>
+      <label class="field"><span>Имя <i class="req" aria-hidden="true">*</i></span><input name="cart-name" autocomplete="name" placeholder="Как к вам обращаться" required></label>
+      <label class="field"><span>Телефон <i class="req" aria-hidden="true">*</i></span><input name="cart-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="18" required></label>
+      <label class="field"><span>На какую дату <i class="req" aria-hidden="true">*</i></span><input name="cart-date" type="text" inputmode="numeric" autocomplete="off" placeholder="дд.мм.гггг" maxlength="10" required></label>
+      <label class="field"><span>Комментарий <em class="opt">по желанию</em></span><textarea name="cart-comment" rows="2" placeholder="Вкусы, надписи, пожелания"></textarea></label>
     </div>
 
     <label class="consent">
@@ -1423,7 +1423,7 @@
 <button class="float-cta" id="float-cta" type="button" aria-label="Заказать порционные десерты">
   <span class="float-cta-dot"></span>Заказать торт
 </button>
-<script src="script.js?v=20261206173622"></script>
+<script src="script.js?v=20261206175348"></script>
 </body>
 </html>
 
