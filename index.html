@@ -30,7 +30,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261206164638">
+<link rel="stylesheet" href="styles.css?v=20261206165810">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -676,7 +676,7 @@
         <li class="item" data-cat="bento" data-title="Бенто-торт" data-price="2 500 ₽"
             tabindex="0" role="button" aria-label="Заказать: Бенто-торт, 2 500 ₽">
           <figure class="item-photo">
-            <img src="img/p06.webp" alt="Бенто-торт" width="600" height="720" loading="lazy">
+            <img src="img/hi/bento-blue.webp" alt="Бенто-торт" width="600" height="720" loading="lazy">
             <span class="item-cta">Заказать</span>
           </figure>
           <div class="item-info">
@@ -899,35 +899,67 @@
 
       <h3 class="block-title">Порционные десерты <span>заказ от 6 штук</span></h3>
       <ul class="portion-list">
-        <li data-id="mousse" data-name="Муссовые пирожные" data-price="400">
+        <li class="portion-card" data-id="mousse" data-name="Муссовые пирожные" data-price="400">
           <div class="portion-info"><b>Муссовые пирожные</b><span>400 ₽ / шт</span></div>
-          <button class="portion-add" type="button" aria-label="Добавить муссовые пирожные">В корзину</button>
-        
-          <em class="portion-kcal">≈ 280–320 ккал на 100 г</em>
+          <p class="portion-meta">≈ 70–80 г · ≈ 200–320 ккал за штуку</p>
+          <button class="portion-add" type="button" aria-label="Добавить: Муссовые пирожные">В корзину</button>
+          <details class="portion-flavors">
+            <summary>3 вкуса и состав</summary>
+            <ul>
+            <li><b>Манго / маракуйя</b><span>Фисташковый бисквит, компоте манго-маракуйя, хрустящий слой, мусс манго-маракуйя</span><em>≈ 280 ккал / 100 г · ≈ 200–220 ккал / шт</em></li>
+            <li><b>Малина / фисташка</b><span>Бисквит «Джоконда» на миндальной муке, конфе малина, хрустящий слой, фисташковый мусс</span><em>≈ 340 ккал / 100 г · ≈ 240–270 ккал / шт</em></li>
+            <li><b>Сникерс</b><span>Шоколадный бисквит с молочным шоколадом, ванильный сюпрет, солёная карамель с арахисом, хрустящий слой, мусс на молочном шоколаде</span><em>≈ 400 ккал / 100 г · ≈ 280–320 ккал / шт</em></li>
+            </ul>
+          </details>
         </li>
-        <li data-id="potato" data-name="Картошка" data-price="100">
+        <li class="portion-card" data-id="potato" data-name="Картошка" data-price="100">
           <div class="portion-info"><b>Картошка</b><span>от 100 ₽ / шт</span></div>
-          <button class="portion-add" type="button" aria-label="Добавить картошку">В корзину</button>
-        
-          <em class="portion-kcal">≈ 380–420 ккал на 100 г</em>
+          <p class="portion-meta">≈ 40 г · ≈ 160–170 ккал за штуку</p>
+          <button class="portion-add" type="button" aria-label="Добавить: Картошка">В корзину</button>
+          <details class="portion-flavors">
+            <summary>3 вкуса и состав</summary>
+            <ul>
+            <li><b>Классическая</b><span>Бисквит, сливочное масло, какао, сгущённое молоко, коньяк, шоколадная глазурь</span><em>≈ 400 ккал / 100 г · ≈ 160 ккал / шт</em></li>
+            <li><b>Апельсиновая</b><span>Бисквитная крошка, масло, сгущённое молоко, апельсиновый сок и цедра, ликёр Cointreau, глазурь</span><em>≈ 395 ккал / 100 г · ≈ 160 ккал / шт</em></li>
+            <li><b>Фисташковая</b><span>Бисквитная крошка, масло, сгущённое молоко, фисташковая паста и крошка, глазурь</span><em>≈ 420 ккал / 100 г · ≈ 170 ккал / шт</em></li>
+            </ul>
+          </details>
         </li>
-        <li data-id="macaron" data-name="Макаронс" data-price="150">
-          <div class="portion-info"><b>Макаронс</b><span>от 150 ₽ / шт</span></div>
-          <button class="portion-add" type="button" aria-label="Добавить макаронс">В корзину</button>
-        
-          <em class="portion-kcal">≈ 400–430 ккал на 100 г</em>
-        </li>
-        <li data-id="cupcake" data-name="Капкейки" data-price="350">
+        <li class="portion-card" data-id="cupcake" data-name="Капкейки" data-price="350">
           <div class="portion-info"><b>Капкейки</b><span>от 350 ₽ / шт</span></div>
-          <button class="portion-add" type="button" aria-label="Добавить капкейки">В корзину</button>
-        
-          <em class="portion-kcal">≈ 350–380 ккал на 100 г</em>
+          <p class="portion-meta">≈ 100 г · ≈ 335–390 ккал за штуку</p>
+          <button class="portion-add" type="button" aria-label="Добавить: Капкейки">В корзину</button>
+          <details class="portion-flavors">
+            <summary>8 вкусов и состав</summary>
+            <ul>
+            <li><b>Ваниль-манго</b><span>Ванильный бисквит, конфи манго, шапочка из крем-чиза</span><em>≈ 335 ккал / 100 г</em></li>
+            <li><b>Ваниль-вишня</b><span>Ванильный бисквит, вишнёвая начинка, шапочка из крем-чиза</span><em>≈ 340 ккал / 100 г</em></li>
+            <li><b>Ваниль-малина</b><span>Ванильный бисквит, малиновая начинка, шапочка из крем-чиза</span><em>≈ 335 ккал / 100 г</em></li>
+            <li><b>Ваниль-карамель</b><span>Ванильный бисквит, солёная карамель, шапочка из крем-чиза</span><em>≈ 360 ккал / 100 г</em></li>
+            <li><b>Шоколад-манго</b><span>Шоколадный бисквит, конфи манго, шапочка из крем-чиза</span><em>≈ 365 ккал / 100 г</em></li>
+            <li><b>Шоколад-вишня</b><span>Шоколадный бисквит, вишнёвая начинка, шапочка из крем-чиза</span><em>≈ 370 ккал / 100 г</em></li>
+            <li><b>Шоколад-малина</b><span>Шоколадный бисквит, малиновая начинка, шапочка из крем-чиза</span><em>≈ 365 ккал / 100 г</em></li>
+            <li><b>Шоколад-карамель</b><span>Шоколадный бисквит, солёная карамель, шапочка из крем-чиза</span><em>≈ 390 ккал / 100 г</em></li>
+            </ul>
+          </details>
         </li>
-        <li data-id="trifle" data-name="Трайфлы" data-price="350">
+        <li class="portion-card" data-id="trifle" data-name="Трайфлы" data-price="350">
           <div class="portion-info"><b>Трайфлы</b><span>от 350 ₽ / шт</span></div>
-          <button class="portion-add" type="button" aria-label="Добавить трайфлы">В корзину</button>
-        
-          <em class="portion-kcal">≈ 300–330 ккал на 100 г</em>
+          <p class="portion-meta">≈ 120 г · ≈ 335–410 ккал за порцию</p>
+          <button class="portion-add" type="button" aria-label="Добавить: Трайфлы">В корзину</button>
+          <details class="portion-flavors">
+            <summary>3 вкуса и состав</summary>
+            <ul>
+            <li><b>Ваниль / манго</b><span>Ванильный бисквит, нежный ванильный крем, пюре манго, кусочки свежего манго</span><em>≈ 280 ккал / 100 г · ≈ 335 ккал / порция</em></li>
+            <li><b>Малина / фисташка</b><span>Бисквит на миндальной муке, фисташковый крем, малиновое конфе, свежая малина</span><em>≈ 310 ккал / 100 г · ≈ 370 ккал / порция</em></li>
+            <li><b>Шоколад / карамель</b><span>Шоколадный бисквит, шоколадный крем-мусс, солёная карамель, хрустящая крошка</span><em>≈ 340 ккал / 100 г · ≈ 410 ккал / порция</em></li>
+            </ul>
+          </details>
+        </li>
+        <li class="portion-card" data-id="macaron" data-name="Макаронс" data-price="150">
+          <div class="portion-info"><b>Макаронс</b><span>от 150 ₽ / шт</span></div>
+          <p class="portion-meta">≈ 400–430 ккал на 100 г</p>
+          <button class="portion-add" type="button" aria-label="Добавить: Макаронс">В корзину</button>
         </li>
       </ul>
 
@@ -1340,7 +1372,7 @@
 <button class="float-cta" id="float-cta" type="button" aria-label="Заказать порционные десерты">
   <span class="float-cta-dot"></span>Заказать торт
 </button>
-<script src="script.js?v=20261206164638"></script>
+<script src="script.js?v=20261206165743"></script>
 </body>
 </html>
 

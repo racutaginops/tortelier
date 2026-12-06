@@ -1003,3 +1003,37 @@ summary:focus-visible {
   outline-offset: 3px;
   border-radius: 6px;
 }
+
+/* ---------- порционные десерты (новые карточки) ---------- */
+
+.portion-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.portion-card {
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px;
+  padding: 16px 18px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 14px;
+}
+.portion-info { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+.portion-info b { display: block; font-weight: 500; font-size: 1rem; }
+.portion-info span { font-family: var(--serif); font-size: 1.08rem; color: var(--accent); white-space: nowrap; }
+.portion-meta { margin: 0; font-size: .82rem; color: var(--muted); }
+.portion-card .portion-add { align-self: flex-start; margin-top: 2px; }
+
+.portion-flavors { border-top: 1px dashed rgba(185, 112, 60, .25); padding-top: 10px; }
+.portion-flavors summary {
+  cursor: pointer; list-style: none; font-size: .8rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--accent);
+}
+.portion-flavors summary::-webkit-details-marker { display: none; }
+.portion-flavors summary::after { content: " +"; }
+.portion-flavors[open] summary::after { content: " −"; }
+.portion-flavors ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.portion-flavors li { font-size: .84rem; line-height: 1.45; }
+.portion-flavors b { display: block; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+.portion-flavors span { display: block; color: var(--muted); }
+.portion-flavors em { display: block; font-style: normal; margin-top: 3px; color: var(--accent); font-size: .8rem; }
+
+
+
+/* приоритетнее старых правил списка */
+.portion-list .portion-card { align-items: stretch; justify-content: flex-start; }
+.portion-list .portion-info { justify-content: space-between; align-items: baseline; }
