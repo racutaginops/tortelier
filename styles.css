@@ -1120,3 +1120,8 @@ summary:focus-visible {
   .price-big { margin: 8px 0 10px; }
   .price-label { margin-bottom: 2px; }
 }
+
+
+/* обязательные поля */
+.field .req { font-style: normal; color: var(--accent); }
+.field .opt { font-style: normal; font-size: .78em; color: var(--muted); letter-spacing: 0; text-transform: none; }
