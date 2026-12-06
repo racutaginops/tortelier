@@ -1113,3 +1113,10 @@ summary:focus-visible {
   .cart-list { max-height: 44vh; min-height: 110px; }
   .cart-list li { padding: 9px 10px; }
 }
+
+/* карточки цен на телефоне: больше воздуха снизу */
+@media (max-width: 560px) {
+  .price-card { padding: 18px 18px 22px; min-height: 134px; }
+  .price-big { margin: 8px 0 10px; }
+  .price-label { margin-bottom: 2px; }
+}
