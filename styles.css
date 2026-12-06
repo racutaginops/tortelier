@@ -1037,3 +1037,15 @@ summary:focus-visible {
 /* приоритетнее старых правил списка */
 .portion-list .portion-card { align-items: stretch; justify-content: flex-start; }
 .portion-list .portion-info { justify-content: space-between; align-items: baseline; }
+
+/* вкусы внутри порционных карточек не должны наследовать старые правила списка */
+.portion-flavors,
+.portion-flavors li,
+.portion-flavors span,
+.portion-flavors b,
+.portion-flavors em { white-space: normal; word-break: break-word; }
+.portion-flavors span { font-family: var(--sans); font-size: .84rem; line-height: 1.45; color: var(--muted); }
+.portion-flavors ul { min-width: 0; }
+.portion-card { min-width: 0; overflow-wrap: anywhere; }
+
+.portion-list { align-items: start; }
