@@ -481,19 +481,39 @@
     if (cartFab) cartFab.hidden = t.count === 0;
   }
 
-  document.querySelectorAll(".portion-add").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var li = btn.closest("li");
-      var id = li.getAttribute("data-id");
-      var name = li.getAttribute("data-name");
-      var price = parseInt(li.getAttribute("data-price"), 10);
-      if (!cartItems[id]) cartItems[id] = { name: name, price: price, qty: 0 };
-      cartItems[id].qty += 1;
-      saveCart();
-      cartRender();
-      btn.textContent = "Добавлено";
-      setTimeout(function () { btn.textContent = "В корзину"; }, 1200);
-    });
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".portion-add, .flavor-add");
+    if (!btn) return;
+
+    var card = btn.closest(".portion-card");
+    if (!card) return;
+
+    var baseId = card.getAttribute("data-id");
+    var cardName = card.getAttribute("data-name");
+    var price = parseInt(card.getAttribute("data-price"), 10);
+    var flavor = btn.getAttribute("data-flavor");
+
+    var id = baseId;
+    var name = cardName;
+
+    if (flavor) {
+      var slug = flavor.toLowerCase().replace(/[^a-zа-яё0-9]+/g, "-").replace(/^-|-$/g, "");
+      id = baseId + ":" + slug;
+      name = cardName + " · " + flavor;
+    }
+
+    if (!cartItems[id]) cartItems[id] = { name: name, price: price, qty: 0 };
+    cartItems[id].qty += 1;
+    saveCart();
+    cartRender();
+
+    var was = btn.textContent;
+    btn.textContent = "Добавлено";
+    btn.classList.add("is-added");
+    setTimeout(function () {
+      btn.textContent = was;
+      btn.classList.remove("is-added");
+    }, 1200);
   });
 
   if (cartList) {

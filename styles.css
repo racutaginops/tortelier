@@ -1050,3 +1050,14 @@ summary:focus-visible {
 
 .portion-list { align-items: start; }
 
+
+/* кнопка «в корзину» у конкретного вкуса */
+.flavor-add {
+  margin-top: 8px; min-height: 34px; padding: 6px 12px;
+  font: inherit; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent); background: transparent;
+  border: 1px solid rgba(185, 112, 60, .38); border-radius: 999px;
+  cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+}
+.flavor-add:hover { background: rgba(185, 112, 60, .1); }
+.flavor-add.is-added { background: var(--accent); border-color: var(--accent); color: #fff8ee; }
