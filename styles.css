@@ -1,4 +1,4 @@
-/* Honey Cake Studio — нюдовая палитра, вкладки */
+﻿/* Honey Cake Studio — нюдовая палитра, вкладки */
 
 @font-face {
   font-family: "Cormorant Garamond";
@@ -726,6 +726,7 @@ p { margin: 0 0 1em; }
 
 .hero-img, .hero-img, .hero-video, .signature-photo img { will-change: transform; }
 .hero-img { aspect-ratio: 2 / 3; }
+.hero-video { aspect-ratio: 3 / 4; }
 
 /* ---------- отзыв карточек ---------- */
 
@@ -920,6 +921,7 @@ html.reveal-ready .reveal-item.is-in { opacity: 1; transform: none; }
   .cart-fields { grid-template-columns: 1fr; }
   .portion-add { padding: 6px 10px; font-size: .66rem; }
 }
+
 
 
 
