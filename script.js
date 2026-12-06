@@ -53,6 +53,7 @@
 
   // открытие по адресу вида /#delivery
   var fromHash = (location.hash || "").replace("#", "");
+  if (fromHash === "catalog") fromHash = "vitrina";
   var initial = tabs.filter(function (t) {
     return t.getAttribute("data-panel") === "panel-" + fromHash;
   })[0];
