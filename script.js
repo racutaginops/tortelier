@@ -464,7 +464,7 @@
       sum += q.price * q.qty;
       count += q.qty;
       if (q.approx) hasApprox = true;
-      else portions += q.qty;
+      else if (!q.set) portions += q.qty;
     });
     return { sum: sum, count: count, portions: portions, hasApprox: hasApprox };
   }
@@ -572,8 +572,9 @@
     var price = parseInt(addBtn.getAttribute("data-price"), 10) || 0;
     // пирожные из каталога — порционные: действует минимум 6 штук
     var isPortion = addBtn.getAttribute("data-portion") === "1";
+    var isSet = addBtn.getAttribute("data-set") === "1";
 
-    if (!cartItems[id]) cartItems[id] = { name: name, price: price, qty: 0, approx: !isPortion };
+    if (!cartItems[id]) cartItems[id] = { name: name, price: price, qty: 0, approx: false, set: isSet };
     cartItems[id].qty += 1;
     saveCart();
     cartRender();
