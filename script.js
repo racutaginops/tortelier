@@ -458,13 +458,15 @@
   }
 
   function cartTotal() {
-    var sum = 0, count = 0;
-    Object.keys(cartItems).forEach(function (id, i) {
+    var sum = 0, count = 0, portions = 0, hasApprox = false;
+    Object.keys(cartItems).forEach(function (id) {
       var q = cartItems[id];
       sum += q.price * q.qty;
       count += q.qty;
+      if (q.approx) hasApprox = true;
+      else portions += q.qty;
     });
-    return { sum: sum, count: count };
+    return { sum: sum, count: count, portions: portions, hasApprox: hasApprox };
   }
 
   function cartRender() {
@@ -481,7 +483,7 @@
       var item = cartItems[id];
       var li = document.createElement("li");
       li.innerHTML =
-        '<span class="cart-name">' + item.name + "<small>" + item.price + " ₽ / шт</small></span>" +
+        '<span class="cart-name">' + item.name + "<small>" + (item.approx ? "от " : "") + item.price + " ₽ / шт</small></span>" +
         '<span class="cart-qty">' +
         '<button type="button" data-act="minus" data-id="' + id + '" aria-label="Убрать одну">−</button>' +
         "<b>" + item.qty + "</b>" +
@@ -495,22 +497,22 @@
     var cartMin = document.getElementById("cart-min");
     var cartSendBtn = document.getElementById("cart-send");
     if (cartMin) {
-      if (t.count > 0 && t.count < 6) {
+      if (t.portions > 0 && t.portions < 6) {
         cartMin.hidden = false;
-        cartMin.textContent = "Минимальный заказ — 6 штук. Не хватает ещё " + (6 - t.count) + " шт.";
+        cartMin.textContent = "Порционные десерты — минимум 6 штук. Не хватает ещё " + (6 - t.portions) + " шт.";
       } else {
         cartMin.hidden = true;
         cartMin.textContent = "";
       }
     }
     if (cartSendBtn) {
-      var blocked = t.count < 6;
+      var blocked = t.portions > 0 && t.portions < 6;
       cartSendBtn.classList.toggle("is-blocked", blocked);
       cartSendBtn.setAttribute("aria-disabled", blocked ? "true" : "false");
     }
 
-    if (cartSum) cartSum.textContent = t.sum.toLocaleString("ru-RU") + " ₽";
-    if (cartFabSum) cartFabSum.textContent = t.sum.toLocaleString("ru-RU") + " ₽";
+    if (cartSum) cartSum.textContent = (t.hasApprox ? "от " : "") + t.sum.toLocaleString("ru-RU") + " ₽";
+    if (cartFabSum) cartFabSum.textContent = (t.hasApprox ? "от " : "") + t.sum.toLocaleString("ru-RU") + " ₽";
     if (cartCount) cartCount.textContent = String(t.count);
     if (cartFab) cartFab.hidden = t.count === 0;
     syncControls();
@@ -557,6 +559,31 @@
       }
     });
   }
+
+  // кнопки «В корзину» в карточках каталога (цены «от», вес уточняется)
+  document.addEventListener("click", function (e) {
+    var addBtn = e.target.closest(".item-add");
+    if (!addBtn) return;
+    e.stopPropagation();
+    e.preventDefault();
+
+    var id = addBtn.getAttribute("data-id");
+    var name = addBtn.getAttribute("data-name");
+    var price = parseInt(addBtn.getAttribute("data-price"), 10) || 0;
+
+    if (!cartItems[id]) cartItems[id] = { name: name, price: price, qty: 0, approx: true };
+    cartItems[id].qty += 1;
+    saveCart();
+    cartRender();
+
+    var prev = addBtn.textContent;
+    addBtn.textContent = "Добавлено";
+    addBtn.classList.add("is-added");
+    setTimeout(function () {
+      addBtn.textContent = prev;
+      addBtn.classList.remove("is-added");
+    }, 1200);
+  }, true);
 
   document.addEventListener("click", function (e) {
     var stepBtn = e.target.closest(".qty-stepper button");
@@ -631,13 +658,23 @@
     var cartSend = document.getElementById("cart-send");
     if (cartSend) cartSend.addEventListener("click", function () {
       var t = cartTotal();
-      if (t.count < 6) {
+      if (t.count === 0) {
+        var errEl0 = document.getElementById("cart-min");
+        if (errEl0) {
+          errEl0.hidden = false;
+          errEl0.textContent = "Корзина пуста — добавьте десерты или торт.";
+          errEl0.classList.remove("is-pulse");
+          void errEl0.offsetWidth;
+          errEl0.classList.add("is-pulse");
+          errEl0.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+        return;
+      }
+      if (t.portions > 0 && t.portions < 6) {
         var errEl = document.getElementById("cart-min");
         if (errEl) {
           errEl.hidden = false;
-          errEl.textContent = t.count === 0
-            ? "Корзина пуста — выберите вкусы, минимум 6 штук."
-            : "Минимальный заказ — 6 штук. Не хватает ещё " + (6 - t.count) + " шт.";
+          errEl.textContent = "Порционные десерты — минимум 6 штук. Не хватает ещё " + (6 - t.portions) + " шт.";
           errEl.classList.remove("is-pulse");
           void errEl.offsetWidth;
           errEl.classList.add("is-pulse");
@@ -692,13 +729,16 @@
       if (phone && !phone.reportValidity()) return;
       if (date && !date.reportValidity()) return;
 
-      var lines = ["Здравствуйте! Хочу заказать порционные десерты:", ""];
+      var hasCakes = Object.keys(cartItems).some(function (id) { return cartItems[id].approx; });
+      var lines = [hasCakes ? "Здравствуйте! Хочу заказать:" : "Здравствуйте! Хочу заказать порционные десерты:", ""];
       Object.keys(cartItems).forEach(function (id) {
         var i = cartItems[id];
-        lines.push("• " + i.name + " — " + i.qty + " шт × " + i.price + " ₽");
+        lines.push("• " + i.name + " — " + i.qty + " шт × " + (i.approx ? "от " : "") + i.price + " ₽");
       });
       lines.push("");
-      lines.push("Итого: " + t.count + " шт, " + t.sum.toLocaleString("ru-RU") + " ₽");
+      lines.push("Итого" + (t.hasApprox ? " ориентировочно" : "") + ": " + t.count + " шт, " +
+        (t.hasApprox ? "от " : "") + t.sum.toLocaleString("ru-RU") + " ₽");
+      if (t.hasApprox) lines.push("Точную цену торта уточним после выбора веса и декора.");
       lines.push("Имя: " + (name ? name.value.trim() : ""));
       lines.push("Телефон: " + (phone ? phone.value.trim() : ""));
       if (date && date.value.trim()) lines.push("Дата: " + date.value.trim());
