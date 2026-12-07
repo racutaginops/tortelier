@@ -730,3 +730,63 @@
 
     Array.prototype.forEach.call(hints, function (el) { el.textContent = text; });
   })();
+
+  // ---------- калькулятор веса и цены ----------
+  (function () {
+    var guests = document.getElementById("calc-guests");
+    var type = document.getElementById("calc-type");
+    var decor = document.getElementById("calc-decor");
+    var out = document.getElementById("calc-out");
+    var order = document.getElementById("calc-order");
+    if (!guests || !type || !out) return;
+
+    var RATES = { biscuit: 3000, mousse: 4000 };
+    var MIN = { biscuit: 1.5, mousse: 1 };
+
+    function ceilTo(value, step) {
+      return Math.ceil(value / step) * step;
+    }
+
+    function calc() {
+      var n = parseInt(guests.value, 10);
+      if (!n || n < 2) n = 2;
+      if (n > 120) n = 120;
+
+      var kind = type.value;
+      var weight = ceilTo(n * 0.2, 0.5);
+      if (weight < MIN[kind]) weight = MIN[kind];
+
+      var price = weight * RATES[kind];
+      if (decor.checked) price += 500;
+
+      weight = Math.round(weight * 10) / 10;
+      var wText = String(weight).replace(".", ",");
+
+      out.textContent = "≈ " + wText + " кг · от " + price.toLocaleString("ru-RU") + " ₽";
+
+      var kindText = kind === "mousse" ? "муссовый" : "бисквитный";
+      var text = "Здравствуйте! Хочу " + kindText + " торт примерно на " + n +
+        " гостей (~" + wText + " кг)" + (decor.checked ? ", с декором" : "") + ". Подскажите, что подойдёт?";
+      if (order) order.href = "https://wa.me/79265560883?text=" + encodeURIComponent(text);
+    }
+
+    guests.addEventListener("input", calc);
+    type.addEventListener("change", calc);
+    decor.addEventListener("change", calc);
+    calc();
+  })();
+
+  // ---------- cookie-баннер ----------
+  (function () {
+    var bar = document.getElementById("cookie");
+    var ok = document.getElementById("cookie-ok");
+    if (!bar || !ok) return;
+    var KEY = "tortelier-cookie";
+    var seen = null;
+    try { seen = localStorage.getItem(KEY); } catch (e) {}
+    if (!seen) bar.hidden = false;
+    ok.addEventListener("click", function () {
+      bar.hidden = true;
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    });
+  })();
