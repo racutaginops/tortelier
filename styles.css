@@ -1141,14 +1141,6 @@ summary:focus-visible {
 .pay b { display: block; margin-bottom: 4px; font-size: .95rem; }
 .pay span { font-size: .86rem; line-height: 1.5; color: var(--muted); }
 
-/* ---------- описание в окне заказа ---------- */
-
-.order-desc { margin: 0 0 10px; color: var(--muted); font-size: .93rem; line-height: 1.55; }
-.order-desc[hidden] { display: none; }
-.order-facts { list-style: none; margin: 0 0 6px; padding: 10px 0 0; border-top: 1px dashed rgba(185, 112, 60, .25); display: flex; flex-wrap: wrap; gap: 6px 16px; }
-.order-facts li { font-size: .78rem; color: var(--muted); position: relative; padding-left: 12px; }
-.order-facts li::before { content: "·"; position: absolute; left: 0; color: var(--accent); }
-
 /* ---------- подсказка о дате ---------- */
 
 .date-hint { display: block; margin-top: 6px; font-size: .76rem; line-height: 1.4; color: var(--accent); font-style: normal; }
