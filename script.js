@@ -570,8 +570,10 @@
     var id = addBtn.getAttribute("data-id");
     var name = addBtn.getAttribute("data-name");
     var price = parseInt(addBtn.getAttribute("data-price"), 10) || 0;
+    // пирожные из каталога — порционные: действует минимум 6 штук
+    var isPortion = addBtn.getAttribute("data-portion") === "1";
 
-    if (!cartItems[id]) cartItems[id] = { name: name, price: price, qty: 0, approx: true };
+    if (!cartItems[id]) cartItems[id] = { name: name, price: price, qty: 0, approx: !isPortion };
     cartItems[id].qty += 1;
     saveCart();
     cartRender();
