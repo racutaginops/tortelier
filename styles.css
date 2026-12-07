@@ -1175,3 +1175,29 @@ summary:focus-visible {
 }
 .wa-fab:hover { transform: translateY(-2px) scale(1.04); }
 @media (max-width: 640px) { .wa-fab { width: 50px; height: 50px; } }
+
+/* ---------- страницы под запросы ---------- */
+
+.crumbs { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 clamp(14px, 2vw, 20px); }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--accent); }
+.crumbs span { color: var(--ink); }
+
+.seo { padding: clamp(24px, 3.4vw, 44px) 0 clamp(40px, 5vw, 64px); }
+.seo h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; margin: 6px 0 clamp(12px, 1.6vw, 18px); }
+.seo h2 { font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.8rem); line-height: 1.15; margin: clamp(26px, 3.4vw, 38px) 0 12px; }
+.seo h3 { font-size: 1rem; }
+.seo p { color: var(--muted); line-height: 1.62; max-width: 72ch; margin: 0 0 12px; }
+.seo .lede { font-size: clamp(1rem, 1.4vw, 1.12rem); color: var(--ink); }
+.seo .check li { color: var(--muted); }
+
+.seo-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: clamp(18px, 2.4vw, 26px) 0 clamp(26px, 3vw, 36px); }
+.seo-photos img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; }
+
+.seo-list { display: grid; gap: 10px; margin: clamp(18px, 2.4vw, 26px) 0 clamp(30px, 4vw, 44px); }
+.seo-card { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); transition: border-color .2s, transform .2s; }
+.seo-card b { display: block; font-size: 1rem; margin-bottom: 4px; color: var(--ink); }
+.seo-card span { font-size: .88rem; color: var(--muted); line-height: 1.5; }
+.seo-card:hover { border-color: rgba(185, 112, 60, .5); transform: translateY(-1px); }
+
+@media (max-width: 640px) { .seo-photos { grid-template-columns: 1fr 1fr; } }
