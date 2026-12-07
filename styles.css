@@ -1314,3 +1314,42 @@ summary:focus-visible {
     border-bottom: 1px solid var(--line);
   }
 }
+
+
+/* ---------- бренд в шапке крупнее ---------- */
+
+.mark-bee { width: 40px; height: 40px; }
+.mark-text strong { font-size: clamp(1.72rem, 2.4vw, 2.1rem); line-height: 1; letter-spacing: 0; }
+.mark-text em { font-size: .62rem; letter-spacing: .09em; margin-top: 4px; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  :root { --bar-h: 76px; }
+  .bar-in { gap: 10px; }
+  .mark { gap: 10px; }
+  .mark-bee { width: 34px; height: 34px; }
+  .mark-text strong { font-size: 1.5rem; }
+  .mark-text em { font-size: .54rem; letter-spacing: .04em; margin-top: 3px; }
+  .theme-btn { width: 38px; height: 38px; }
+}
+
+/* ---------- контакты в меню-шторке ---------- */
+
+.drawer-foot { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 20px; }
+.drawer-label { margin: 0 0 8px; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.drawer-phone {
+  display: block; font-family: var(--serif); font-size: clamp(1.6rem, 6vw, 1.9rem);
+  line-height: 1.1; color: var(--accent); margin: 0 0 16px; text-decoration: none;
+}
+.drawer-links a.drawer-link {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 11px 18px; min-height: 46px; border-radius: 999px;
+  background: var(--card); border: 1px solid rgba(185, 112, 60, .3);
+  border-bottom: 1px solid rgba(185, 112, 60, .3);
+  color: var(--ink); font-size: .88rem; text-decoration: none;
+  box-shadow: 0 14px 26px -22px rgba(42, 31, 24, .9);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.drawer-links a.drawer-link svg { color: var(--accent); flex: 0 0 auto; }
+.drawer-links a.drawer-link:hover { transform: translateY(-1px); border-color: rgba(185, 112, 60, .65); background: var(--bg-2); }
+.drawer-links a.drawer-link:active { transform: translateY(0); }
+[data-theme="dark"] .drawer-links a.drawer-link { background: var(--bg-3); }
