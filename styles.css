@@ -1337,8 +1337,10 @@ summary:focus-visible {
 .drawer-foot { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 20px; }
 .drawer-label { margin: 0 0 8px; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .drawer-phone {
-  display: block; font-family: var(--serif); font-size: clamp(1.6rem, 6vw, 1.9rem);
-  line-height: 1.1; color: var(--accent); margin: 0 0 16px; text-decoration: none;
+  display: block; font-family: var(--sans); font-weight: 500;
+  font-size: clamp(1.45rem, 5.4vw, 1.7rem); line-height: 1.15;
+  letter-spacing: .035em; color: var(--accent); margin: 0 0 16px; text-decoration: none;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .drawer-links a.drawer-link {
   display: inline-flex; align-items: center; gap: 9px;
