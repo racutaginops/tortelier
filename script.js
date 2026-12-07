@@ -105,11 +105,17 @@
     return lines.join("\n");
   }
 
-  function openOrder(title, price) {
+  var descEl = document.getElementById("order-desc");
+
+  function openOrder(title, price, desc) {
     if (!dialog) return;
     current = { title: title, price: price };
     titleEl.textContent = title;
     priceEl.textContent = price;
+    if (descEl) {
+      descEl.textContent = desc || "";
+      descEl.hidden = !desc;
+    }
     form.reset();
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
@@ -119,7 +125,11 @@
 
   document.querySelectorAll(".item").forEach(function (item) {
     var open = function () {
-      openOrder(item.getAttribute("data-title") || "Торт", item.getAttribute("data-price") || "");
+      openOrder(
+        item.getAttribute("data-title") || "Торт",
+        item.getAttribute("data-price") || "",
+        item.getAttribute("data-desc") || ""
+      );
     };
     item.addEventListener("click", open);
     item.addEventListener("keydown", function (e) {
@@ -130,7 +140,11 @@
   // крупное фото/видео в обложке тоже ведёт в заказ
   document.querySelectorAll("[data-order-title]").forEach(function (el) {
     var open = function () {
-      openOrder(el.getAttribute("data-order-title") || "Торт", el.getAttribute("data-order-price") || "");
+      openOrder(
+        el.getAttribute("data-order-title") || "Торт",
+        el.getAttribute("data-order-price") || "",
+        el.getAttribute("data-order-desc") || ""
+      );
     };
     el.addEventListener("click", open);
     el.addEventListener("keydown", function (e) {
@@ -699,3 +713,20 @@
 
 })();
 
+  // ---------- подсказка о ближайшей дате ----------
+  (function () {
+    var months = ["января", "февраля", "марта", "апреля", "мая", "июня",
+      "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+    var hints = document.querySelectorAll("[data-date-hint]");
+    if (!hints.length) return;
+
+    var normal = new Date();
+    normal.setDate(normal.getDate() + 3);
+    var urgent = new Date();
+    urgent.setDate(urgent.getDate() + 2);
+
+    var fmt = function (d) { return d.getDate() + " " + months[d.getMonth()]; };
+    var text = "Ближайшая дата — " + fmt(normal) + ". Срочно — " + fmt(urgent) + ", по согласованию.";
+
+    Array.prototype.forEach.call(hints, function (el) { el.textContent = text; });
+  })();
