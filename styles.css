@@ -1287,18 +1287,18 @@ summary:focus-visible {
 }
 
 
-/* ---------- мобильный первый экран: фото на всю ширину ---------- */
+/* ---------- мобильный первый экран: фото крупно, но с полями ---------- */
 
 @media (max-width: 880px) {
   .hero { gap: clamp(18px, 4vw, 28px); padding-bottom: clamp(24px, 4vw, 36px); }
   .hero-art {
-    justify-self: stretch; width: auto; order: -1; padding-bottom: 12px;
-    margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+    justify-self: stretch; width: auto; order: -1; padding-bottom: 4px;
   }
-  .hero-photo { border-radius: 0; }
+  .hero-photo { border-radius: 16px; }
   .hero-img, .hero-video {
-    border-radius: 0; aspect-ratio: 4 / 5; max-height: 74vh; object-fit: cover;
+    border-radius: 16px; aspect-ratio: 4 / 5; max-height: 70vh; object-fit: cover;
+    box-shadow: 0 26px 50px -34px rgba(43, 33, 27, .6);
   }
-  .hero-photo figcaption { text-align: center; padding: 10px 16px 0; }
-  .hero-hours { text-align: center; padding: 0 16px; }
+  .hero-photo figcaption { text-align: center; padding: 10px 6px 0; }
+  .hero-hours { text-align: center; padding: 0 6px; }
 }
