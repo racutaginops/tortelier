@@ -808,7 +808,7 @@
       out.textContent = "≈ " + wText + " кг · от " + price.toLocaleString("ru-RU") + " ₽";
 
       var kindText = kind === "mousse" ? "муссовый" : "бисквитный";
-      var text = "Здравствуйте! Хочу " + kindText + " торт примерно на " + n +
+      var text = "Здравствуйте! Хочу заказать " + kindText + " торт примерно на " + n +
         " гостей (~" + wText + " кг)" + (decor.checked ? ", с декором" : "") + ". Подскажите, что подойдёт?";
       if (order) order.href = "https://wa.me/79265560883?text=" + encodeURIComponent(text);
     }
