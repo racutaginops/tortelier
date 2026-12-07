@@ -1279,14 +1279,6 @@ summary:focus-visible {
 /* ---------- ботаника на полях первого экрана ---------- */
 
 .hero { position: relative; overflow: visible; }
-.hero-sprig {
-  position: absolute; top: 6px; width: 86px; height: 86px; opacity: .42;
-  pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b9703c' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M32 62V6'/%3E%3Cpath d='M32 44C22 40 16 31 16 21c10 2 16 11 16 23Z'/%3E%3Cpath d='M32 32c10-4 16-13 16-23-10 2-16 11-16 23Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-}
-.hero-sprig.left { left: -104px; }
-.hero-sprig.right { right: -104px; transform: scaleX(-1); }
-@media (max-width: 1400px) { .hero-sprig { display: none; } }
 
 .hero-hours {
   margin: 10px 0 0; text-align: right;
