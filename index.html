@@ -30,7 +30,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261206175952">
+<link rel="stylesheet" href="styles.css?v=20261207092643">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -106,6 +106,7 @@
       <button class="tab" role="tab" id="tab-flavors" aria-controls="panel-flavors" aria-selected="false" data-panel="panel-flavors" tabindex="-1">Вкусы и цены</button>
       <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" data-panel="panel-about" tabindex="-1">О студии</button>
       <button class="tab" role="tab" id="tab-delivery" aria-controls="panel-delivery" aria-selected="false" data-panel="panel-delivery" tabindex="-1">Доставка</button>
+      <button class="tab" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false" data-panel="panel-faq" tabindex="-1">Вопросы</button>
       <button class="tab" role="tab" id="tab-contacts" aria-controls="panel-contacts" aria-selected="false" data-panel="panel-contacts" tabindex="-1">Контакты</button>
     </div>
   </div>
@@ -388,7 +389,7 @@
 
       <ul class="catalog">
         <li class="item" data-cat="cakes" data-title="Торт «Наполеон»" data-price="3 500 ₽"
-            tabindex="0" role="button" aria-label="Заказать: Торт «Наполеон», 3 500 ₽">
+            tabindex="0" role="button" aria-label="Заказать: Торт «Наполеон», 3 500 ₽" data-desc="Тонкие слоёные коржи и сливочный крем — та самая советская классика. Вес и оформление подберём под ваш повод.">
           <figure class="item-photo">
             <img src="img/hi/hi-napoleon-classic.webp" alt="Торт «Наполеон» — классика" width="600" height="800" loading="lazy">
             <span class="item-cta">Заказать</span>
@@ -399,7 +400,7 @@
           </div>
         </li>
         <li class="item" data-cat="cakes" data-title="Торт «Прага»" data-price="от 4 500 ₽"
-            tabindex="0" role="button" aria-label="Заказать: Торт «Прага», от 4 500 ₽">
+            tabindex="0" role="button" aria-label="Заказать: Торт «Прага», от 4 500 ₽" data-desc="Шоколадный бисквит и шоколадный крем — плотный, бархатный вкус для тех, кто любит пошоколаднее.">
           <figure class="item-photo">
             <img src="img/hi/sign-praga.webp" alt="Торт «Прага»" width="600" height="800" loading="lazy">
             <span class="item-cta">Заказать</span>
@@ -410,7 +411,7 @@
           </div>
         </li>
         <li class="item" data-cat="cakes" data-title="Торт «Медовый»" data-price="3 500 ₽"
-            tabindex="0" role="button" aria-label="Заказать: Торт «Медовый», 3 500 ₽">
+            tabindex="0" role="button" aria-label="Заказать: Торт «Медовый», 3 500 ₽" data-desc="Медовые коржи, мягкий крем и свежие ягоды сверху — любимый семейный торт.">
           <figure class="item-photo">
             <img src="img/p14.webp" alt="Торт «Медовый»" width="600" height="720" loading="lazy">
             <span class="item-cta">Заказать</span>
@@ -520,7 +521,7 @@
           </div>
         </li>
         <li class="item" data-cat="cakes tiered" data-title="Свадебный двухъярусный торт, 1 кг" data-price="4 500 ₽"
-            tabindex="0" role="button" aria-label="Заказать: Свадебный двухъярусный торт, 1 кг, 4 500 ₽">
+            tabindex="0" role="button" aria-label="Заказать: Свадебный двухъярусный торт, 1 кг, 4 500 ₽" data-desc="Два яруса, крем и живые цветы — для свадьбы или годовщины.">
           <figure class="item-photo">
             <img src="img/p31.webp" alt="Свадебный двухъярусный торт, 1 кг" width="600" height="720" loading="lazy">
             <span class="item-cta">Заказать</span>
@@ -553,7 +554,7 @@
           </div>
         </li>
         <li class="item" data-cat="cakes 3d" data-title="Структурный 3D-торт, 1 кг" data-price="4 500 ₽"
-            tabindex="0" role="button" aria-label="Заказать: Структурный 3D-торт, 1 кг, 4 500 ₽">
+            tabindex="0" role="button" aria-label="Заказать: Структурный 3D-торт, 1 кг, 4 500 ₽" data-desc="Торт в форме предмета: машинка, корона, персонаж. Цена зависит от сложности фигуры.">
           <figure class="item-photo">
             <img src="img/p38.webp" alt="Структурный 3D-торт, 1 кг" width="600" height="720" loading="lazy">
             <span class="item-cta">Заказать</span>
@@ -641,7 +642,7 @@
           </div>
         </li>
         <li class="item" data-cat="cakes 3d" data-title="Торт «Митра» 3 кг" data-price="13 500 ₽"
-            tabindex="0" role="button" aria-label="Заказать: Торт «Митра» 3 кг, 13 500 ₽">
+            tabindex="0" role="button" aria-label="Заказать: Торт «Митра» 3 кг, 13 500 ₽" data-desc="Торт-корона с золотым орнаментом — на юбилей, венчание или большой семейный праздник.">
           <figure class="item-photo">
             <img src="img/p08.webp" alt="Торт «Митра» 3 кг" width="600" height="720" loading="lazy">
             <span class="item-cta">Заказать</span>
@@ -674,7 +675,7 @@
           </div>
         </li>
         <li class="item" data-cat="bento" data-title="Бенто-торт для Анны" data-price="2 500 ₽"
-            tabindex="0" role="button" aria-label="Заказать: Бенто-торт для Анны">
+            tabindex="0" role="button" aria-label="Заказать: Бенто-торт для Анны" data-desc="Мини-торт на 1–2 человека: печать, нежные розы и надпись по вашему эскизу.">
           <figure class="item-photo">
             <img src="img/p03.webp" alt="Бенто-торт" width="600" height="720" loading="lazy">
             <span class="item-cta">Заказать</span>
@@ -696,7 +697,7 @@
           </div>
         </li>
         <li class="item" data-cat="bento" data-title="Бенто-торт для влюблённых" data-price="2 900 ₽"
-            tabindex="0" role="button" aria-label="Заказать: Бенто-торт для влюблённых">
+            tabindex="0" role="button" aria-label="Заказать: Бенто-торт для влюблённых" data-desc="Маленький торт с большим смыслом: сердечки и надпись «давай станем старыми и противными вместе».">
           <figure class="item-photo">
             <img src="img/p17.webp" alt="Бенто Торт" width="600" height="720" loading="lazy">
             <span class="item-cta">Заказать</span>
@@ -707,7 +708,7 @@
           </div>
         </li>
         <li class="item" data-cat="bento" data-title="Бенто-торт «6 месяцев»" data-price="2 500 ₽"
-            tabindex="0" role="button" aria-label="Заказать: Бенто-торт «6 месяцев», 2 500 ₽">
+            tabindex="0" role="button" aria-label="Заказать: Бенто-торт «6 месяцев», 2 500 ₽" data-desc="Бенто для первого праздника малыша: мишка и надпись с датой.">
           <figure class="item-photo">
             <img src="img/hi/bento-bear.webp" alt="Бенто-торт с мишкой и надписью" width="600" height="800" loading="lazy">
             <span class="item-cta">Заказать</span>
@@ -729,7 +730,7 @@
           </div>
         </li>
         <li class="item" data-cat="bento" data-title="Бенто-торт для врача" data-price="2 500 ₽"
-            tabindex="0" role="button" aria-label="Заказать: Бенто-торт для врача, 2 500 ₽">
+            tabindex="0" role="button" aria-label="Заказать: Бенто-торт для врача, 2 500 ₽" data-desc="Бенто с медицинской печатью — для врача, медсестры или студента-медика.">
           <figure class="item-photo">
             <img src="img/hi/bento-doctor.webp" alt="Бенто-торт с медицинской печатью" width="600" height="800" loading="lazy">
             <span class="item-cta">Заказать</span>
@@ -1230,6 +1231,14 @@
         <li><b>Не понравился торт?</b><span>Верните его нам — вернём деньги. Возврат после получения торта в цех.</span></li>
       </ul>
 
+
+      <h3 class="block-title">Как оплатить</h3>
+      <ul class="pay">
+        <li><b>Предоплата 2 000 ₽</b><span>Только после неё дата бронируется и торт ставится в график.</span></li>
+        <li><b>СБП на номер</b><span>+7 926 556-08-83 — Тинькофф или Сбер. Пришлите скриншот перевода в мессенджер.</span></li>
+        <li><b>Остаток</b><span>Перед отправкой доставкой или при самовывозе — как удобнее.</span></li>
+      </ul>
+
       <ol class="steps">
         <li>
           <span class="step-num">01</span>
@@ -1247,6 +1256,39 @@
           <p>Самовывоз или Яндекс Доставка к нужному часу.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+
+  <section class="panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+    <div class="wrap narrow">
+      <p class="kicker">Вопросы</p>
+      <h2>Что обычно спрашивают</h2>
+      <p class="lede">Собрали ответы на самые частые вопросы о заказе, оплате и доставке. Если чего-то не хватает — напишите, ответим лично.</p>
+
+      <div class="faq">
+        <details class="faq-item"><summary>За сколько дней заказывать торт?</summary><p>Заказ принимаем за 3–4 дня. За 2 дня — срочный, возможность и цену согласуем отдельно.</p></details>
+        <details class="faq-item"><summary>Какой минимальный вес торта?</summary><p>Муссовые — от 1 кг, бисквитные — от 1,5 кг. Подскажем вес под количество гостей, если сомневаетесь.</p></details>
+        <details class="faq-item"><summary>Сколько стоит торт?</summary><p>Муссовые — 4 000 ₽/кг, бисквитные — 3 000 ₽/кг. Декор — от 500 ₽, считается отдельно. Всё зависит от вкуса, веса и оформления.</p></details>
+        <details class="faq-item"><summary>Как оплатить заказ?</summary><p>Торт ставится в график после предоплаты 2 000 ₽. Платим по СБП на номер +7 926 556-08-83 (Тинькофф или Сбер). Остальное — перед отправкой или при самовывозе.</p></details>
+        <details class="faq-item"><summary>Можно торт без глютена или без лактозы?</summary><p>Да, такие позиции есть — скажите об этом при заказе, подберём вкус.</p></details>
+        <details class="faq-item"><summary>Как получить заказ?</summary><p>Самовывоз: Москва, ул. Островитянова, 9, корп. 4. Или Яндекс Доставка — стоимость и время считает Яндекс по адресу. Отгружаем с 11:00 до 18:00, остальное — по согласованию.</p></details>
+        <details class="faq-item"><summary>Можно с фотографией или надписью на торте?</summary><p>Да: фото, сахарная картинка, шоколадная картинка, макет по вашему эскизу. Печать и фигурки считаются отдельно — от 500 ₽.</p></details>
+        <details class="faq-item"><summary>А если торт не понравится?</summary><p>Верните его нам, и мы вернём деньги. Возврат происходит после того, как торт вернётся в цех.</p></details>
+        <details class="faq-item"><summary>Можно отменить заказ?</summary><p>При отмене с вашей стороны предоплата не возвращается — торт уже стоит в графике и дата забронирована. Если подвёл форс-мажор с нашей стороны, компенсируем расходы по согласованию.</p></details>
+        <details class="faq-item"><summary>Какие часы работы?</summary><p>Пн–пт с 10:00 до 17:00, сб–вс с 10:00 до 15:00. Отвечаем в мессенджере быстрее, чем по телефону.</p></details>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <h3>Не нашли ответ?</h3>
+          <p>Напишите в WhatsApp или позвоните — подскажем по вашему поводу и дате.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="link-btn" href="https://wa.me/79265560883" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="link-btn muted" href="tel:+79265560883">Позвонить</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1283,6 +1325,12 @@
     <p class="kicker">Заказ</p>
     <h2 id="order-title">Торт</h2>
     <p class="order-price" id="order-price"></p>
+    <p class="order-desc" id="order-desc"></p>
+    <ul class="order-facts">
+      <li>Срок — 3–4 дня, срочно — 2 дня</li>
+      <li>Муссовые от 1 кг · бисквитные от 1,5 кг</li>
+      <li>Декор и печать — от 500 ₽</li>
+    </ul>
 
     <label class="field">
       <span>Имя <i class="req" aria-hidden="true">*</i></span>
@@ -1295,6 +1343,7 @@
     <label class="field">
       <span>На какую дату <i class="req" aria-hidden="true">*</i></span>
       <input name="date" type="text" inputmode="numeric" autocomplete="off" placeholder="дд.мм.гггг" maxlength="10" required>
+      <em class="date-hint" data-date-hint></em>
     </label>
     <label class="field">
       <span>Комментарий <em class="opt">по желанию</em></span>
@@ -1366,7 +1415,8 @@
       <a href="#flavors" data-tab="panel-flavors">Вкусы и цены</a>
       <a href="#about" data-tab="panel-about">О студии</a>
       <a href="#delivery" data-tab="panel-delivery">Доставка</a>
-      <a href="#contacts" data-tab="panel-contacts">Контакты</a>
+      <a href="#faq" data-tab="panel-faq">Вопросы</a>
+          <a href="#contacts" data-tab="panel-contacts">Контакты</a>
     </nav>
     <div class="drawer-foot">
       <a class="drawer-phone" href="tel:+79265560883">+7 926 556-08-83</a>
@@ -1399,7 +1449,7 @@
     <div class="cart-fields">
       <label class="field"><span>Имя <i class="req" aria-hidden="true">*</i></span><input name="cart-name" autocomplete="name" placeholder="Как к вам обращаться" required></label>
       <label class="field"><span>Телефон <i class="req" aria-hidden="true">*</i></span><input name="cart-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="18" required></label>
-      <label class="field"><span>На какую дату <i class="req" aria-hidden="true">*</i></span><input name="cart-date" type="text" inputmode="numeric" autocomplete="off" placeholder="дд.мм.гггг" maxlength="10" required></label>
+      <label class="field"><span>На какую дату <i class="req" aria-hidden="true">*</i></span><input name="cart-date" type="text" inputmode="numeric" autocomplete="off" placeholder="дд.мм.гггг" maxlength="10" required><em class="date-hint" data-date-hint></em></label>
       <label class="field"><span>Комментарий <em class="opt">по желанию</em></span><textarea name="cart-comment" rows="2" placeholder="Вкусы, надписи, пожелания"></textarea></label>
     </div>
 
@@ -1415,6 +1465,11 @@
   </div>
 </dialog>
 
+
+<a class="wa-fab" href="https://wa.me/79265560883?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%82%D0%BE%D1%80%D1%82" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.08c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.53-.73-2.99-1.18-4.87-4.27-5.02-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.71.81 2 .96.3.15.5.22.57.34.07.12.07.68-.17 1.36z"/></svg>
+</a>
+
 <button class="cart-fab" id="cart-fab" type="button" hidden>
   <span class="cart-fab-count" id="cart-count">0</span>
   <span class="cart-fab-text">Корзина · <b id="cart-fab-sum">0 ₽</b></span>
@@ -1423,7 +1478,8 @@
 <button class="float-cta" id="float-cta" type="button" aria-label="Заказать порционные десерты">
   <span class="float-cta-dot"></span>Заказать торт
 </button>
-<script src="script.js?v=20261206175952"></script>
+<script src="script.js?v=20261207092643"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "За сколько дней заказывать торт?", "acceptedAnswer": {"@type": "Answer", "text": "Заказ принимаем за 3–4 дня. За 2 дня — срочный, возможность и цену согласуем отдельно."}}, {"@type": "Question", "name": "Какой минимальный вес торта?", "acceptedAnswer": {"@type": "Answer", "text": "Муссовые — от 1 кг, бисквитные — от 1,5 кг. Подскажем вес под количество гостей, если сомневаетесь."}}, {"@type": "Question", "name": "Сколько стоит торт?", "acceptedAnswer": {"@type": "Answer", "text": "Муссовые — 4 000 ₽/кг, бисквитные — 3 000 ₽/кг. Декор — от 500 ₽, считается отдельно. Всё зависит от вкуса, веса и оформления."}}, {"@type": "Question", "name": "Как оплатить заказ?", "acceptedAnswer": {"@type": "Answer", "text": "Торт ставится в график после предоплаты 2 000 ₽. Платим по СБП на номер +7 926 556-08-83 (Тинькофф или Сбер). Остальное — перед отправкой или при самовывозе."}}, {"@type": "Question", "name": "Можно торт без глютена или без лактозы?", "acceptedAnswer": {"@type": "Answer", "text": "Да, такие позиции есть — скажите об этом при заказе, подберём вкус."}}, {"@type": "Question", "name": "Как получить заказ?", "acceptedAnswer": {"@type": "Answer", "text": "Самовывоз: Москва, ул. Островитянова, 9, корп. 4. Или Яндекс Доставка — стоимость и время считает Яндекс по адресу. Отгружаем с 11:00 до 18:00, остальное — по согласованию."}}, {"@type": "Question", "name": "Можно с фотографией или надписью на торте?", "acceptedAnswer": {"@type": "Answer", "text": "Да: фото, сахарная картинка, шоколадная картинка, макет по вашему эскизу. Печать и фигурки считаются отдельно — от 500 ₽."}}, {"@type": "Question", "name": "А если торт не понравится?", "acceptedAnswer": {"@type": "Answer", "text": "Верните его нам, и мы вернём деньги. Возврат происходит после того, как торт вернётся в цех."}}, {"@type": "Question", "name": "Можно отменить заказ?", "acceptedAnswer": {"@type": "Answer", "text": "При отмене с вашей стороны предоплата не возвращается — торт уже стоит в графике и дата забронирована. Если подвёл форс-мажор с нашей стороны, компенсируем расходы по согласованию."}}, {"@type": "Question", "name": "Какие часы работы?", "acceptedAnswer": {"@type": "Answer", "text": "Пн–пт с 10:00 до 17:00, сб–вс с 10:00 до 15:00. Отвечаем в мессенджере быстрее, чем по телефону."}}]}</script>
 </body>
 </html>
 
