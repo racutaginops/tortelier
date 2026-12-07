@@ -711,16 +711,6 @@ p { margin: 0 0 1em; }
 
 /* ---------- печать в углу ---------- */
 
-.stamp {
-  display: none; position: fixed; left: 12px; bottom: 12px;
-  width: clamp(78px, 6.4vw, 104px); z-index: 70; color: var(--accent);
-  background: var(--bg); border-radius: 50%;
-  box-shadow: 0 14px 30px -20px rgba(42, 31, 24, .55);
-  opacity: .92; pointer-events: none;
-}
-.stamp svg { width: 100%; height: auto; display: block; }
-@media (min-width: 1440px) { .stamp { display: block; } }
-@media (prefers-reduced-motion: reduce) { .stamp { display: none; } }
 
 /* ---------- параллакс ---------- */
 
@@ -850,8 +840,7 @@ html.reveal-ready .reveal-item.is-in { opacity: 1; transform: none; }
 [data-theme="dark"] .fresh-grid span,
 [data-theme="dark"] .fresh-grid em { color: var(--ink); }
 [data-theme="dark"] .fresh-grid em { color: var(--muted); }
-[data-theme="dark"] .stamp { background: var(--bg-2); }
-[data-theme="dark"] .price-card { background: var(--bg-3); }
+[data-theme="dark"] [data-theme="dark"] .price-card { background: var(--bg-3); }
 [data-theme="dark"] .reviews,
 [data-theme="dark"] .rev-band { background: var(--bg-2); }
 [data-theme="dark"] .rev-grid li { background: var(--bg-3); }
@@ -1204,5 +1193,4 @@ summary:focus-visible {
 
 /* печать и кнопка WhatsApp не должны перекрываться */
 @media (min-width: 1440px) {
-  .stamp { left: 16px; bottom: 88px; }
-}
+  }
