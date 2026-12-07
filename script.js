@@ -453,6 +453,14 @@
     if (savedCart && typeof savedCart === "object") cartItems = savedCart;
   } catch (e) { cartItems = {}; }
 
+  // совместимость со старой корзиной: раньше порционность не хранилась отдельно
+  Object.keys(cartItems).forEach(function (id) {
+    var it = cartItems[id];
+    if (typeof it.portion !== "boolean") {
+      it.portion = !it.approx && !it.set;
+    }
+  });
+
   function saveCart() {
     try { localStorage.setItem(CART_KEY, JSON.stringify(cartItems)); } catch (e) {}
   }
@@ -464,7 +472,7 @@
       sum += q.price * q.qty;
       count += q.qty;
       if (q.approx) hasApprox = true;
-      else if (!q.set) portions += q.qty;
+      if (q.portion) portions += q.qty;
     });
     return { sum: sum, count: count, portions: portions, hasApprox: hasApprox };
   }
@@ -574,7 +582,16 @@
     var isPortion = addBtn.getAttribute("data-portion") === "1";
     var isSet = addBtn.getAttribute("data-set") === "1";
 
-    if (!cartItems[id]) cartItems[id] = { name: name, price: price, qty: 0, approx: false, set: isSet };
+    if (!cartItems[id]) {
+      cartItems[id] = {
+        name: name,
+        price: price,
+        qty: 0,
+        portion: isPortion,
+        set: isSet,
+        approx: !isPortion && !isSet
+      };
+    }
     cartItems[id].qty += 1;
     saveCart();
     cartRender();
