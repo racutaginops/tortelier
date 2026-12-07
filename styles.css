@@ -1201,3 +1201,8 @@ summary:focus-visible {
 .seo-card:hover { border-color: rgba(185, 112, 60, .5); transform: translateY(-1px); }
 
 @media (max-width: 640px) { .seo-photos { grid-template-columns: 1fr 1fr; } }
+
+/* печать и кнопка WhatsApp не должны перекрываться */
+@media (min-width: 1440px) {
+  .stamp { left: 16px; bottom: 88px; }
+}
