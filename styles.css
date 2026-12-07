@@ -1302,3 +1302,15 @@ summary:focus-visible {
   .hero-photo figcaption { text-align: center; padding: 10px 6px 0; }
   .hero-hours { text-align: center; padding: 0 6px; }
 }
+
+
+/* ---------- мобильные фильтры каталога: без дырки под шапкой ---------- */
+
+@media (max-width: 900px) {
+  .filters {
+    top: var(--bar-h);
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+}
