@@ -1279,3 +1279,15 @@ summary:focus-visible {
 }
 .wedding-promo h2 { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 2rem); margin: 4px 0 6px; }
 .wedding-promo p { margin: 0; color: var(--muted); font-size: .94rem; max-width: 52ch; }
+
+/* кнопка «В корзину» в карточке каталога */
+.item-add {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2;
+  font: inherit; font-size: .64rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: 9px 12px; min-height: 36px; border-radius: 999px;
+  border: 1px solid rgba(253, 247, 239, .6); background: rgba(253, 247, 239, .92);
+  color: #6b4a33; cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+}
+.item-add:hover { background: var(--accent); color: #fff8ee; border-color: var(--accent); }
+.item-add.is-added { background: var(--accent); color: #fff8ee; border-color: var(--accent); }
+.item-photo { position: relative; }
